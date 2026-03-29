@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultra Surreal Luxury Product Editorial Generator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4e4bc;
+      --gold-dim: rgba(212,175,55,0.15);
+      --gold-mid: rgba(212,175,55,0.3);
+      --surface: rgba(255,255,255,0.03);
+      --surface-hover: rgba(255,255,255,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: #080808;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212,175,55,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 90% 80%, rgba(212,175,55,0.04) 0%, transparent 60%);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(8,8,8,0.85) 100%);
+      border-bottom: 1px solid rgba(212,175,55,0.12);
+      backdrop-filter: blur(20px);
+      position: sticky; top: 0; z-index: 50;
+    }
+
+    .header-brand-ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #d4af37, #f4e4bc, #b8962e, #d4af37);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      animation: spin-ring 8s linear infinite;
+      box-shadow: 0 0 20px rgba(212,175,55,0.4);
+    }
+
+    .header-brand-ring::before {
+      content: '';
+      position: absolute; inset: 3px;
+      border-radius: 50%;
+      background: #080808;
+    }
+
+    .header-brand-ring svg {
+      position: relative; z-index: 1;
+    }
+
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #f4e4bc 0%, #d4af37 50%, #b8962e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.5);
+    }
+
+    /* ── CARDS ── */
+    .category-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.015) 100%);
+      border: 1px solid rgba(212,175,55,0.12);
+      border-top: 1px solid rgba(212,175,55,0.22);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+    }
+
+    .category-card:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.025) 100%);
+      border-color: rgba(212,175,55,0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.06);
+    }
+
+    .card-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* ── CHIPS ── */
+    .option-chip {
+      background: rgba(212,175,55,0.06);
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.65);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .option-chip:hover {
+      background: rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.35);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .option-chip.selected {
+      background: linear-gradient(135deg, rgba(212,175,55,0.28) 0%, rgba(244,228,188,0.18) 100%);
+      border-color: #d4af37;
+      color: #f4e4bc;
+      box-shadow: 0 0 14px rgba(212,175,55,0.22), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    /* ── GENERATE BUTTON ── */
+    .generate-btn {
+      position: relative;
+      background: linear-gradient(135deg, #b8962e 0%, #d4af37 30%, #f4e4bc 50%, #d4af37 70%, #b8962e 100%);
+      background-size: 300% 300%;
+      animation: gold-flow 4s ease infinite;
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #080808;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .generate-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+      background-size: 200% 200%;
+      animation: sweep 3s ease-in-out infinite;
+    }
+
+    .generate-btn::after {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d4af37, transparent, #d4af37);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .generate-btn:hover:not(:disabled) {
+      transform: scale(1.02) translateY(-1px);
+      box-shadow: 0 16px 50px rgba(212,175,55,0.45), 0 0 30px rgba(212,175,55,0.2);
+    }
+
+    .generate-btn:hover:not(:disabled)::after { opacity: 1; }
+
+    .generate-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      animation: none;
+      background: #3a3219;
+      transform: none;
+    }
+
+    @keyframes gold-flow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes sweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ── OUTPUT AREA ── */
+    .output-area {
+      background: linear-gradient(145deg, rgba(0,0,0,0.7) 0%, rgba(10,8,0,0.6) 100%);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-top: 1px solid rgba(212,175,55,0.35);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .output-area::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+    }
+
+    .prompt-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.88);
+      white-space: pre-wrap;
+    }
+
+    /* ── PLATFORM TABS ── */
+    .platform-tab {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(212,175,55,0.2);
+      color: rgba(255,255,255,0.5);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .platform-tab.active, .platform-tab:hover {
+      background: rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.4);
+      color: #f4e4bc;
+    }
+
+    .platform-tab.active {
+      box-shadow: 0 0 12px rgba(212,175,55,0.18);
+    }
+
+    /* ── HISTORY PANEL ── */
+    .history-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .history-item:hover {
+      background: rgba(212,175,55,0.07);
+      border-color: rgba(212,175,55,0.25);
+      color: rgba(255,255,255,0.8);
+    }
+
+    .history-time {
+      font-size: 0.6rem;
+      color: rgba(212,175,55,0.4);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    /* ── AI REFINE ── */
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 100px;
+      padding: 3px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      color: #d4af37;
+      letter-spacing: 0.1em;
+    }
+
+    .ai-refine-btn {
+      background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(212,175,55,0.05) 100%);
+      border: 1px solid rgba(212,175,55,0.3);
+      color: #f4e4bc;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .ai-refine-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(212,175,55,0.25) 0%, rgba(212,175,55,0.12) 100%);
+      border-color: rgba(212,175,55,0.5);
+      box-shadow: 0 0 18px rgba(212,175,55,0.15);
+    }
+
+    .ai-refine-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .action-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      border: 1px solid rgba(212,175,55,0.2);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: rgba(212,175,55,0.1);
+      border-color: rgba(212,175,55,0.35);
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ── VARIATION CARDS ── */
+    .variation-card {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(212,175,55,0.12);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      transition: border-color 0.25s;
+    }
+
+    .variation-card:hover { border-color: rgba(212,175,55,0.28); }
+
+    .variation-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.6);
+      margin-bottom: 8px;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.25); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212,175,55,0.45); }
+
+    /* ── SELECTS ── */
+    .dark-select {
+      background: rgba(0,0,0,0.7) !important;
+      border: 1px solid rgba(212,175,55,0.25) !important;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      border-radius: 10px;
+    }
+
+    .dark-select option { background: #0a0a0a; color: #fff; }
+
+    input[type="text"] {
+      font-family: 'Inter', sans-serif;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 10px;
+      color: #fff;
+      transition: border-color 0.25s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: rgba(212,175,55,0.5);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.08);
+    }
+
+    input[type="text"]::placeholder { color: rgba(255,255,255,0.25); }
+
+    /* ── LOADING SPINNER ── */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(212,175,55,0.2);
+      border-top-color: #d4af37;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #d4af37, #b8962e);
+      color: #080808;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 100px;
+      box-shadow: 0 8px 30px rgba(212,175,55,0.4);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+      margin: 20px 0;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.45);
+    }
+
+    /* ── CATEGORY HEADER LINE ── */
+    .category-header {
+      position: relative;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .category-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 24px; height: 1px;
+      background: linear-gradient(90deg, #d4af37, transparent);
+    }
+
+    /* sparkle */
+    .lock-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px; cursor: pointer;
+      border: 1px solid rgba(212,175,55,0.2);
+      background: transparent;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .lock-btn:hover { background: rgba(212,175,55,0.12); border-color: rgba(212,175,55,0.4); }
+    .lock-btn.locked {
+      background: rgba(212,175,55,0.18);
+      border-color: #d4af37;
+      box-shadow: 0 0 8px rgba(212,175,55,0.25);
+    }
+    .lock-btn svg { width:11px; height:11px; stroke:#d4af37; }
+
+    .vibe-input {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      resize: none;
+      width: 100%;
+      padding: 10px 14px;
+      transition: border-color 0.25s;
+      line-height: 1.6;
+    }
+    .vibe-input:focus { outline: none; border-color: rgba(212,175,55,0.5); box-shadow: 0 0 0 3px rgba(212,175,55,0.08); }
+    .vibe-input::placeholder { color: rgba(255,255,255,0.22); }
+
+    .sparkle {
+      display: inline-block;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    .jump-btn, .scroll-top-btn {
+      display: none;
+      position: fixed;
+      right: 20px;
+      z-index: 100;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37, #b8962e);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+      align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+      animation: pulse-gold 2s ease-in-out infinite;
+    }
+
+    .jump-btn { bottom: 100px; }
+    .scroll-top-btn { bottom: 152px; }
+
+    .jump-btn.visible { display: flex; }
+    .scroll-top-btn.visible { display: flex; }
+
+    .jump-btn:hover, .scroll-top-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(212,175,55,0.6);
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 4px 20px rgba(212,175,55,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(212,175,55,0.7); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body class="text-white overflow-auto">
+  <div id="app-container" class="min-h-screen w-full">
+
+    <!-- ══════════ HEADER ══════════ -->
+    <header class="site-header">
+      <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="header-brand-ring">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3l14 9-14 9V3z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 id="main-title" class="header-title">Ultra Surreal Luxury Editorial</h1>
+              <p class="header-sub">Monumental Product Campaigns</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="history-toggle-btn" class="action-btn">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              History
+              <span id="history-badge" class="hidden bg-amber-400 text-black text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold">0</span>
+            </button>
+            <button id="clear-all-btn" class="action-btn">Clear All</button>
+            <button id="random-btn" class="action-btn" style="border-color:rgba(212,175,55,0.35); color:#d4af37;">
+              <span class="sparkle">✦</span> Randomize
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════ HISTORY PANEL ══════════ -->
+    <div id="history-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+      <div class="category-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="card-label">⏱ Prompt History</span>
+          <button id="clear-history-btn" class="text-xs text-white/30 hover:text-white/60 transition-colors" style="font-family:'Inter',sans-serif;">Clear History</button>
+        </div>
+        <div id="history-list" class="space-y-2">
+          <p class="text-white/30 text-xs italic" style="font-family:'Inter',sans-serif;">No history yet — generate your first prompt!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+
+      <!-- STYLE PRESETS PANEL -->
+      <div class="mb-6">
+        <button id="presets-toggle" type="button" class="w-full flex items-center justify-between px-5 py-3 rounded-xl transition-all"
+          style="background:linear-gradient(135deg,rgba(212,175,55,0.1) 0%,rgba(212,175,55,0.04) 100%);border:1px solid rgba(212,175,55,0.25);">
+          <div class="flex items-center gap-3">
+            <span style="font-size:1rem;">✦</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4af37;">Style Presets</span>
+            <span style="font-family:'Inter',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.3);">— load a full look instantly</span>
+          </div>
+          <svg id="presets-chevron" class="w-4 h-4 text-amber-400/60 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <div id="presets-panel" class="hidden mt-3">
+          <div class="category-card p-4">
+            <div id="presets-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2"></div>
+            <p class="text-white/30 text-xs italic mt-3" style="font-family:'Inter',sans-serif;">Clicking a preset wipes current selections and loads a full curated look.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elite Control Panel -->
+      <div class="mb-8 space-y-4">
+
+        <!-- Color Palette Picker -->
+        <div class="category-card p-4">
+          <h3 class="card-label category-header">🎨 Color Palette</h3>
+          <div id="palette-grid" class="grid grid-cols-2 gap-2" style="font-family:'Inter',sans-serif;"></div>
+          <p class="text-white/35 italic pt-3 text-xs" style="font-family:'Inter',sans-serif;">Selected palette drives color grading, tonal balance, and light harmony.</p>
+        </div>
+
+        <!-- Branding -->
+        <div class="category-card p-4">
+          <h3 class="card-label category-header">🏷 Branding</h3>
+          <div class="space-y-3 text-xs text-white/70" style="font-family:'Inter',sans-serif;">
+            <div><label class="block text-white/80 mb-1">Brand Name</label>
+              <input type="text" id="brand-name-input" placeholder="YOUR BRAND NAME" class="w-full px-3 py-2"/></div>
+            <div><label class="block text-white/80 mb-1">Slogan / Tagline</label>
+              <input type="text" id="slogan-input" placeholder="YOUR SLOGAN" class="w-full px-3 py-2"/></div>
+            <div><label class="block text-white/80 mb-1">Logo Placement</label>
+              <select id="logo-placement" class="dark-select w-full px-3 py-2">
+                <option value="centered">Centered</option>
+                <option value="top corner">Top Corner</option>
+                <option value="embossed on product">Embossed on Product</option>
+                <option value="floating above">Floating Above</option>
+                <option value="engraved">Engraved</option>
+                <option value="glowing sign">Glowing Sign</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="category-card p-4">
+          <h3 class="card-label category-header">🔠 Typography</h3>
+          <div class="space-y-3 text-xs text-white/70" style="font-family:'Inter',sans-serif;">
+            <div><label class="block text-white/80 mb-1">Typography Style</label>
+              <select id="typography-style" class="w-full px-3 py-2 dark-select">
+                <option value="luxury serif">Luxury Serif</option><option value="bold editorial">Bold Editorial</option>
+                <option value="modern sans">Modern Sans</option><option value="minimal caps">Minimal Caps</option>
+                <option value="chrome Y2K">Chrome Y2K</option><option value="3D extruded">3D Extruded</option>
+                <option value="metallic foil">Metallic Foil</option><option value="neon glow">Neon Glow</option>
+                <option value="elegant script">Elegant Script</option><option value="cinematic title">Cinematic Title</option>
+                <option value="futuristic geometric">Futuristic Geometric</option><option value="art deco glamour">Art Deco Glamour</option>
+                <option value="vintage luxury">Vintage Luxury</option><option value="fashion haute">Fashion Haute</option>
+                <option value="tech bold">Tech Bold</option><option value="graffiti street">Graffiti Street</option>
+                <option value="handwritten organic">Handwritten Organic</option><option value="stencil edgy">Stencil Edgy</option>
+                <option value="condensed narrow">Condensed Narrow</option><option value="expanded wide">Expanded Wide</option>
+                <option value="slab serif heavy">Slab Serif Heavy</option><option value="display theatrical">Display Theatrical</option>
+                <option value="retro 70s">Retro 70s</option><option value="cyberpunk acid">Cyberpunk Acid</option>
+                <option value="gothic medieval">Gothic Medieval</option><option value="romantic italic">Romantic Italic</option>
+                <option value="brutal raw">Brutal Raw</option><option value="elegant thin">Elegant Thin</option>
+                <option value="impact statement">Impact Statement</option><option value="sculptural 3D">Sculptural 3D</option>
+              </select>
+            </div>
+            <div><label class="block text-white/80 mb-1">Text Finish</label>
+              <select id="text-finish" class="w-full px-3 py-2 dark-select">
+                <option value="flat ink">Flat Ink</option><option value="metallic foil">Metallic Foil</option>
+                <option value="embossed">Embossed</option><option value="debossed">Debossed</option>
+                <option value="glowing">Glowing</option><option value="holographic">Holographic</option>
+                <option value="chrome reflection">Chrome Reflection</option><option value="liquid metal">Liquid Metal</option>
+                <option value="molten gold">Molten Gold</option><option value="rose gold shimmer">Rose Gold Shimmer</option>
+                <option value="copper aged">Copper Aged</option><option value="bronze patina">Bronze Patina</option>
+                <option value="silver mirror">Silver Mirror</option><option value="platinum lustre">Platinum Lustre</option>
+                <option value="iridescent shift">Iridescent Shift</option><option value="oil slick effect">Oil Slick Effect</option>
+                <option value="color shift paint">Color Shift Paint</option><option value="pearl essence">Pearl Essence</option>
+                <option value="diamond sparkle">Diamond Sparkle</option><option value="crystal faceted">Crystal Faceted</option>
+                <option value="frosted glass">Frosted Glass</option><option value="sandblasted matte">Sandblasted Matte</option>
+                <option value="velvet touch">Velvet Touch</option><option value="neon electric">Neon Electric</option>
+                <option value="plasma glow">Plasma Glow</option><option value="bioluminescent">Bioluminescent</option>
+                <option value="liquid shadow">Liquid Shadow</option><option value="ink bleed">Ink Bleed</option>
+                <option value="paint drip">Paint Drip</option>
+              </select>
+            </div>
+            <div><label class="block text-white/80 mb-1">Text Placement</label>
+              <select id="text-placement" class="w-full px-3 py-2 dark-select">
+                <option value="on product surface">On Product Surface</option><option value="billboard style overlay">Billboard Style Overlay</option>
+                <option value="pedestal base">Pedestal Base</option><option value="floating signage">Floating Signage</option>
+                <option value="background wall">Background Wall</option><option value="wrapped around product">Wrapped Around Product</option>
+                <option value="engraved into surface">Engraved Into Surface</option><option value="suspended above">Suspended Above</option>
+                <option value="embedded in floor">Embedded In Floor</option><option value="projected light beam">Projected Light Beam</option>
+                <option value="carved in stone">Carved In Stone</option><option value="neon glow sign">Neon Glow Sign</option>
+                <option value="holographic display">Holographic Display</option><option value="laser etched">Laser Etched</option>
+                <option value="liquid text flowing">Liquid Text Flowing</option><option value="melting into product">Melting Into Product</option>
+                <option value="crystalline formation">Crystalline Formation</option><option value="mirrored reflection">Mirrored Reflection</option>
+                <option value="shadow cast text">Shadow Cast Text</option><option value="integrated in packaging">Integrated In Packaging</option>
+                <option value="floating above model">Floating Above Model</option><option value="draped fabric banner">Draped Fabric Banner</option>
+                <option value="sculptural 3D letters">Sculptural 3D Letters</option><option value="underwater submerged">Underwater Submerged</option>
+                <option value="sky written text">Sky Written Text</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sparkle Control -->
+        <div class="category-card p-4">
+          <h3 class="card-label category-header">✨ Sparkle Control</h3>
+          <div class="space-y-3 text-xs" style="font-family:'Inter',sans-serif;">
+            <div>
+              <label class="block text-white/80 mb-2">Sparkle Direction: <span id="sparkle-degree-display" class="text-amber-400 font-semibold">0</span>°</label>
+              <input type="range" id="sparkle-direction" min="0" max="360" step="5" value="0" class="w-full accent-amber-400"/>
+            </div>
+            <div><label class="block text-white/80 mb-2">Sparkle Intensity</label>
+              <select id="sparkle-intensity" class="dark-select w-full px-3 py-2">
+                <option value="subtle">Soft</option><option value="medium" selected>Bold</option><option value="heavy">Max</option>
+              </select>
+            </div>
+            <div><label class="block text-white/80 mb-2">Sparkle Type</label>
+              <select id="sparkle-type" class="dark-select w-full px-3 py-2">
+                <option value="glitter dust">Glitter</option><option value="diamond shimmer" selected>Diamond</option>
+                <option value="chrome flares">Chrome</option><option value="light streaks">Rays</option><option value="soft twinkle">Twinkle</option>
+              </select>
+            </div>
+            <p class="text-white/35 italic pt-1">Light reflections follow sparkle direction realistically with cinematic highlights.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI VIBE TO PROMPT -->
+      <div class="category-card p-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="card-label">🎤 AI Vibe Builder</span>
+            <span class="ai-badge">✦ POWERED BY CLAUDE</span>
+          </div>
+        </div>
+        <textarea id="vibe-input" class="vibe-input" rows="3" placeholder="Describe your vision... e.g. 'dark surreal beauty campaign with a plus size Black woman in a gold liquid environment'"></textarea>
+        <div class="flex items-center gap-2 mt-3">
+          <button id="vibe-generate-btn" class="ai-refine-btn flex-1 justify-center">
+            <span class="spinner hidden" id="vibe-spinner"></span>
+            ✦ Build From Vibe
+          </button>
+          <button id="vibe-clear-btn" class="action-btn">Clear</button>
+        </div>
+        <p class="text-white/30 text-xs italic mt-2" style="font-family:'Inter',sans-serif;">Claude reads your vibe and auto-selects chips + writes a full prompt. You can still tweak after.</p>
+      </div>
+
+      <!-- SAVE CUSTOM BUILD -->
+      <div class="category-card p-4 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="card-label">💾 Saved Builds</span>
+          <button id="save-build-btn" class="action-btn" style="border-color:rgba(212,175,55,0.35);color:#d4af37;">
+            + Save Current Build
+          </button>
+        </div>
+        <div id="saved-builds-list" class="space-y-2">
+          <p class="text-white/30 text-xs italic" style="font-family:'Inter',sans-serif;">No saved builds yet — build something great and save it!</p>
+        </div>
+      </div>
+
+      <!-- Categories Grid -->
+      <div id="categories-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-8"></div>
+
+      <!-- GENERATE BAR -->
+      <div class="sticky bottom-0 pt-6 pb-5 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+           style="background: linear-gradient(to top, #080808 60%, transparent);">
+        <div class="max-w-4xl mx-auto">
+          <p class="text-center text-xs text-white/30 mb-3" style="font-family:'Inter',sans-serif;">
+            <span id="selection-count">0</span> elements selected
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="generate-btn" type="button" disabled class="generate-btn py-4 px-4 text-base">
+              📸 Photo Prompt
+            </button>
+            <button id="generate-video-btn" type="button" disabled class="generate-btn py-4 px-4 text-base" style="background:linear-gradient(135deg,#1e1060 0%,#4F46E5 45%,#7c3aed 75%,#4F46E5 100%);background-size:300% 300%;color:#fff;animation:gold-flow 4s ease infinite;">
+              🎬 Video Prompt
+            </button>
+          </div>
+          <p class="text-center text-xs text-white/25 mt-2" style="font-family:'Inter',sans-serif;">Photo = still image · Video = 8-sec script + voiceover + camera movement</p>
+        </div>
+      </div>
+
+      <!-- ══════════ OUTPUT SECTION ══════════ -->
+      <div id="output-section" class="hidden mt-8 max-w-4xl mx-auto">
+
+        <!-- Platform Selector -->
+        <div class="flex items-center gap-2 mb-4 flex-wrap">
+          <span class="section-eyebrow mr-2">Format for:</span>
+          <button class="platform-tab active" data-platform="standard">Standard</button>
+          <button class="platform-tab" data-platform="midjourney">Midjourney</button>
+          <button class="platform-tab" data-platform="gemini">Gemini</button>
+          <button class="platform-tab" data-platform="dalle">DALL·E</button>
+          <button class="platform-tab" data-platform="runway">Runway</button>
+        </div>
+
+        <!-- Main Prompt Output -->
+        <div class="output-area p-6 mb-4">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="card-label">◆ Generated Prompt</span>
+              <span id="char-count" class="text-xs text-white/30" style="font-family:'Inter',sans-serif;"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="copy-btn" class="action-btn">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copy
+              </button>
+              <button type="button" id="download-btn" class="action-btn">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download
+              </button>
+              <button type="button" id="share-btn" class="action-btn">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+                Share
+              </button>
+            </div>
+          </div>
+          <p id="output-text" class="prompt-text"></p>
+        </div>
+
+        <!-- AI Refine -->
+        <div class="output-area p-4 mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="card-label">◆ AI Refinement</span>
+              <span class="ai-badge">✦ POWERED BY CLAUDE</span>
+            </div>
+          </div>
+          <div class="flex gap-2 flex-wrap mb-3">
+            <button class="ai-refine-btn" data-mode="elevate" id="refine-elevate-btn">
+              <span class="spinner hidden" id="spinner-elevate"></span>
+              ✦ Elevate Luxury
+            </button>
+            <button class="ai-refine-btn" data-mode="cinematic" id="refine-cinematic-btn">
+              <span class="spinner hidden" id="spinner-cinematic"></span>
+              🎬 More Cinematic
+            </button>
+            <button class="ai-refine-btn" data-mode="surreal" id="refine-surreal-btn">
+              <span class="spinner hidden" id="spinner-surreal"></span>
+              🌀 Push Surreal
+            </button>
+            <button class="ai-refine-btn" data-mode="concise" id="refine-concise-btn">
+              <span class="spinner hidden" id="spinner-concise"></span>
+              ✂️ Make Concise
+            </button>
+          </div>
+          <p class="text-white/30 text-xs italic" style="font-family:'Inter',sans-serif;">Claude rewrites your prompt to perfection — no extra setup needed.</p>
+        </div>
+
+        <!-- Variations -->
+        <div class="output-area p-4 mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="card-label">◆ Prompt Variations</span>
+            <button id="gen-variations-btn" class="ai-refine-btn">
+              <span class="spinner hidden" id="spinner-variations"></span>
+              ✦ Generate 3 Variations
+            </button>
+          </div>
+          <div id="variations-container" class="space-y-3">
+            <p class="text-white/30 text-xs italic" style="font-family:'Inter',sans-serif;">Hit the button to get 3 unique takes on your prompt.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VIDEO OUTPUT SECTION -->
+      <div id="video-output-section" class="hidden mt-8 max-w-4xl mx-auto">
+
+        <!-- Video Platform Tabs -->
+        <div class="flex items-center gap-2 mb-4 flex-wrap">
+          <span class="section-eyebrow mr-2">Format for:</span>
+          <button class="platform-tab active video-platform-tab" data-vplatform="runway">Runway</button>
+          <button class="platform-tab video-platform-tab" data-vplatform="kling">Kling</button>
+          <button class="platform-tab video-platform-tab" data-vplatform="pika">Pika</button>
+          <button class="platform-tab video-platform-tab" data-vplatform="sora">Sora</button>
+          <button class="platform-tab video-platform-tab" data-vplatform="luma">Luma Dream</button>
+        </div>
+
+        <div class="output-area p-6 mb-4" style="border-color:rgba(124,58,237,0.35);border-top-color:rgba(124,58,237,0.6);">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="card-label" style="color:#a78bfa;">◆ 8-Second Video Prompt</span>
+              <span id="video-char-count" class="text-xs text-white/30" style="font-family:'Inter',sans-serif;"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="video-copy-btn" class="action-btn">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copy All
+              </button>
+              <button type="button" id="video-download-btn" class="action-btn">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download
+              </button>
+            </div>
+          </div>
+
+          <div id="video-generating" class="hidden py-8 flex items-center justify-center gap-3">
+            <div class="spinner" style="border-top-color:#7c3aed;width:20px;height:20px;border-width:2px;"></div>
+            <span class="text-white/50 text-sm" style="font-family:'Inter',sans-serif;">Writing your 8-second video script...</span>
+          </div>
+
+          <div id="video-output-blocks" class="space-y-3">
+            <div class="rounded-xl p-4" style="background:rgba(79,70,229,0.08);border:1px solid rgba(124,58,237,0.22);">
+              <p class="text-xs font-semibold mb-2" style="font-family:'Cormorant Garamond',serif;letter-spacing:0.25em;color:#a78bfa;">🎬 SCENE SETUP</p>
+              <p id="video-scene" class="prompt-text text-sm"></p>
+            </div>
+            <div class="rounded-xl p-4" style="background:rgba(79,70,229,0.08);border:1px solid rgba(124,58,237,0.22);">
+              <p class="text-xs font-semibold mb-2" style="font-family:'Cormorant Garamond',serif;letter-spacing:0.25em;color:#a78bfa;">📷 CAMERA MOVEMENT (8 SEC)</p>
+              <p id="video-camera" class="prompt-text text-sm"></p>
+            </div>
+            <div class="rounded-xl p-4" style="background:rgba(79,70,229,0.08);border:1px solid rgba(124,58,237,0.22);">
+              <p class="text-xs font-semibold mb-2" style="font-family:'Cormorant Garamond',serif;letter-spacing:0.25em;color:#a78bfa;">🎙 VOICEOVER SCRIPT</p>
+              <p id="video-voiceover" class="prompt-text text-sm"></p>
+            </div>
+            <div class="rounded-xl p-4" style="background:rgba(79,70,229,0.08);border:1px solid rgba(124,58,237,0.22);">
+              <p class="text-xs font-semibold mb-2" style="font-family:'Cormorant Garamond',serif;letter-spacing:0.25em;color:#a78bfa;">✨ ATMOSPHERE & MOTION EFFECTS</p>
+              <p id="video-effects" class="prompt-text text-sm"></p>
+            </div>
+            <div class="rounded-xl p-4" style="background:rgba(79,70,229,0.08);border:1px solid rgba(124,58,237,0.22);">
+              <p class="text-xs font-semibold mb-2" style="font-family:'Cormorant Garamond',serif;letter-spacing:0.25em;color:#a78bfa;">🎵 SOUND & MOOD DIRECTION</p>
+              <p id="video-sound" class="prompt-text text-sm"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video AI Refine -->
+        <div class="output-area p-4 mb-4" style="border-color:rgba(124,58,237,0.2);">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="card-label" style="color:#a78bfa;">◆ AI Video Refinement</span>
+            <span class="ai-badge" style="border-color:rgba(124,58,237,0.35);color:#a78bfa;">✦ POWERED BY CLAUDE</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="ai-refine-btn" data-vmode="dramatic" id="vrefine-dramatic-btn" style="border-color:rgba(124,58,237,0.35);">
+              <span class="spinner hidden" id="vspinner-dramatic"></span>💥 More Dramatic
+            </button>
+            <button class="ai-refine-btn" data-vmode="luxury" id="vrefine-luxury-btn" style="border-color:rgba(124,58,237,0.35);">
+              <span class="spinner hidden" id="vspinner-luxury"></span>✦ Ultra Luxury
+            </button>
+            <button class="ai-refine-btn" data-vmode="tiktok" id="vrefine-tiktok-btn" style="border-color:rgba(124,58,237,0.35);">
+              <span class="spinner hidden" id="vspinner-tiktok"></span>📱 TikTok Energy
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scroll-top-btn" class="scroll-top-btn" title="Back to top">
+    <svg width="18" height="18" fill="none" stroke="#080808" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Jump to Output Button -->
+  <button id="jump-btn" class="jump-btn" title="Jump to output">
+    <svg width="18" height="18" fill="none" stroke="#080808" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ═══════════════════════════════════════════════
+    // DATA
+    // ═══════════════════════════════════════════════
+    const categories = {
+      "Product Type": ["Handbag","Sneaker","Lipstick","Lip Gloss","Perfume Bottle","Nail Polish","Makeup Box","App Icon","Soda Bottle","Champagne Bottle","Money Roll","Cosmetic Tube","Mascara","Foundation Bottle","Serum Dropper","Luxury Heel","Designer Boot","Shopping Bag","Gift Box","Jewelry Piece","Watch Face","Sunglasses","Clutch Wallet","Compact Mirror","Fragrance Atomizer","Makeup Brush Set","Eyeshadow Palette","Lip Tint","Body Lotion Jar","Skincare Serum","Giant Diamond","Oversized Ring","Massive Pearl","Colossal Gemstone","Monumental Tiara","Enormous Crown","Titan Necklace","Towering Bracelet","Supersized Brooch","Gargantuan Pendant","Floating Sphere","Levitating Cube","Crystalline Obelisk","Holographic Prism","Mirror Octahedron","Liquid Metal Blob","Molten Glass Form","Melting Chocolate Block","Ice Sculpture","Crystal Geode","Neon Sign","LED Sculpture","Hologram Display","Plasma Ball","Light Installation","Money Stack","Gold Bars","Diamonds Heap","Pearl Clusters","Gemstone Mountain"],
+      "Scale Concept": ["Monumental Beside Model","Model Sitting On Product","Model Emerging From Product","Model Inside Packaging","Product As Furniture","Product Melting","Liquid Explosion","Product As Outfit","Giant Logo Pedestal","Product Replaces Architecture","Floating Product","Stacked Products Tower","Product Embedded In Floor","Product Cracked Open","Half Body Steps Out","Full Body Steps Out","Product In City Skyline","Product On Rooftop","Product On Reflective Platform","Product In Ocean","Product In Desert","Product Dwarfs Skyscraper","Model Climbing Massive Product","Product As Mountain Peak","Model Diving Into Giant Product","Product Larger Than Building","Model Crawling On Colossal Product","Product Engulfs Entire Room","Model Suspended Inside Product","Product Creates Landscape","Model Walking Through Product Opening","Macro Scale Product","Product Fills Frame Completely","Model Stands On Miniature Product","Product Floats Above City","Model Submerged In Product","Product Stretches To Horizon","Giant Product Casts Shadow Over Model","Model Dwarfed By Scale","Product Towers Into Sky","Model Inside Transparent Product","Product Frozen In Mid Fall","Explosive Scale Moment","Product Levitating Above Platform","Model Climbing Through Layers","Product Occupies Entire Space","Model Appears Microscopic","Product Architectural Scale","Giant Product Tipped Over","Model On Impossibly Tall Pedestal","Product Breaks Through Floor","Surreal Scale Impossible","Product Replaces Sky","Model In Cavernous Product Interior"],
+      "Material": ["Glossy Glass","Matte Glass","Patent Leather","Quilted Leather","Croc Embossed","Chrome Metallic","Gold Metallic","Brushed Steel","Velvet","Satin","Acrylic","Transparent Resin","Matte Plastic","High Gloss Plastic","Diamond Encrusted","Glitter Coated","Holographic Finish","Oil Slick Metallic","Latex Shine","Carbon Fiber","Liquid Mercury","Molten Gold","Crystalline Ice","Molten Glass","Liquid Mirror","Dripping Honey","Flowing Liquid Metal","Wet Paint Effect","Neon Plasma","Holographic Rainbow","Iridescent Shimmer","Prismatic Crystal","Reflective Liquid","Metallic Liquid","Chrome Liquid","Mirrored Obsidian","Polished Diamond","Rough Gemstone","Faceted Prism","Cut Crystal","Frosted Glass","Sandblasted Metal","Brushed Gold","Oxidized Copper","Patina Bronze","Verdigris Green","Rust Effect","Weathered Steel","Titanium Grey","Aluminum Silver","Titanium Black","Aerospace Grade","Iridescent Butterfly","Peacock Feather","Oil Slick Water","Aurora Borealis","Hologram Foil","Rainbow Prism","Spectrum Gradient","Color Shift Paint","Glow In Dark","Phosphorescent","Bioluminescent","Neon Glow","Leather Suede","Nubuck","Leather Croc","Leather Python","Velour Fabric","Crushed Velvet","Sequin Covered","Beaded Surface"],
+      "Model Styling": ["Sleek Bun","High Ponytail","Loose Waves","Afro","Braided Crown","Short Pixie Cut","Money Rollers","Wet Hair Look","Long Straight","Curly Volume","Streetwear Outfit","Luxury Tailoring","Monochrome Look","Power Suit","Glam Dress","Athleisure","Latex Bodysuit","Oversized Blazer","Denim On Denim","Minimal Chic","Neon Cyberpunk Hair","Holographic Extensions","Metallic Hair Paint","Gold Leaf Hair","Crystal Headpiece Crown","Diamond Hair Net","Pearl Embedded Hair","Gemstone Tiara","Full Body Gold Paint","Chrome Silver Body","Holographic Body Paint","Iridescent Coating","Mirror Reflective Bodysuit","Liquid Metal Coating","Neon Glow Body","Bioluminescent Skin","Transparent Plastic Coat","Clear Resin Bodysuit","Glass Effect Dress","Crystalline Outfit","Molten Gold Dress","Liquid Mercury Fabric","Melting Ice Sculpture Outfit","Lava Effect Clothing","Feather Explosion Coat","Wings Extended","Floating Fabric","Levitating Cape","Money Embedded Outfit","Gold Bar Dress","Diamond Studs Everywhere","Pearl Encrusted Gown","Multi-Layer Extreme Silhouette","Architectural Geometric Shape","Exoskeleton Structure","Futuristic Armor","Dripping Paint Effect","Liquid Splash Dress","Melting Fabric","Dissolving Appearance","Glitter Explosion Coverage","Sparkle Overload","Sequin Everywhere","Holographic Glitter","Extreme Height Heels","Platform Boots Towering","Stiletto Extensions","Elevated Footwear","Metallic Face Makeup","Chrome Face Paint","Silver Facial Design","Gold Facial Art","Diamond Face Gems","Facial Rhinestones","Glitter Face Coverage","Neon Face Paint","Transparent Skirt","See Through Layers","Sheer Overlay Gown","Glass Skirt","Extreme Volume Hair","Hair Defying Physics","Architectural Hair","Gravity Defying Waves","Bare Minimalist","Strategic Minimal Coverage","Translucent Layers Only","Barely There Outfit","Oversized Coat Extreme","Draped Fabric Dramatic","Long Train Extreme","Cape Flowing Ground","Wrapped In Fabric","Mummy Style Wrapping","Bandage Coverage","Layered Wrapping","Spike Coverage","Studded Everywhere","Sharp Details","Metallic Spikes","Holographic Rainbow","Color Shifting Outfit","Prism Reflective","Rainbow Spectrum Dress"],
+      "Pose Interaction": ["Sitting On Top","Climbing","Leaning","Holding Overhead","Floating","Standing In Liquid","Stepping Out","Emerging From Opening","Balancing On Edge","Draped Over Product","Kneeling Beside","Walking Past","Resting Hand On Product","Back Arched Editorial","Power Stance","Side Profile Pose","Looking Upward","Cross Legged On Product","Reclining Pose","One Foot Elevated","Backflip Over Product","Suspended In Air","Diving Into Product","Wrapping Around Product","Crouching Intensely","Full Body Stretch","Hand Pressing Against","Leaping Away","Sliding Down","Ascending From Below","Twisting Mid Air","Kneeling In Worship","Lying Across Top","Hanging From Product","Pushing Against","Pulling Toward Body","Arched Backward Extreme","Forward Momentum Lean","One Arm Extended High","Both Arms Embracing","Contorted Artistic Pose","Sitting Inside Opening","Peeking From Behind","Crawling Over","Straddling Product","Back To Product","Reaching Down","Reaching Up Dramatically","Legs In Air Pose","Balance On One Hand"],
+      "Race / Ethnicity": ["East Asian","Southeast Asian","South Asian","Middle Eastern","North African","Sub-Saharan African","East African","European","Mediterranean","Latin American","Caribbean","Mixed Heritage","Indigenous","Pacific Islander","African American","Caucasian"],
+      "Skin Tone": ["Fair","Light","Medium","Olive","Tan","Deep","Dark","Ebony","Golden","Warm Undertone","Cool Undertone","Neutral Undertone","Vitiligo Patches","Freckled Fair","Freckled Deep","Sun Kissed","Porcelain","Honey Toned","Caramel","Chocolate","Peachy Pink","Rosy Flush","Bronze Glow","Copper Sheen","Albino Pale","Ash Grey Undertone","Red Undertone","Purple Undertone"],
+      "Style / Realism": ["Hyper Realistic","Ultra Photorealistic","Cinematic Realism","Studio Realism","Stylized 3D Render","Ultra High Definition CGI","3D Sculpted","Digital Painting","Fashion Illustration","Surreal Art","Abstract Geometric","Pop Art","High Fashion Editorial","Vogue Magazine","Luxury Catalog","Product Photography","Theatrical Dramatic","Artistic Conceptual","Experimental Mixed Media","Avant Garde"],
+      "Environment": ["Clean Studio","Black Void","City Skyline Night","Luxury Penthouse","Rooftop","Pink Dreamscape","Foggy Atmosphere","Smoky Floor","Reflective Gloss Floor","Ocean Waves","Desert Landscape","Gallery Space","Neon Alley","High Fashion Runway","Marble Platform","Minimal Beige Backdrop","Gradient Background","High Rise Balcony","Futuristic White Space","Luxury Retail Store","Mirror Infinite Loop","Infinity Mirror Room","Endless Reflection","Mirror Maze","Chrome Mirror World","Liquid Gold Pool","Molten Lava Field","Melting Chocolate Ground","Honey Drip Floor","Liquid Metal Landscape","Crystal Cave Interior","Diamond Mine Cavern","Gem Stone Grotto","Crystalline Chamber","Geode Interior","Aurora Borealis Sky","Northern Lights Backdrop","Iridescent Sky Dome","Rainbow Spectrum Sky","Holographic Sky","Neon Grid Dimension","Digital Matrix Void","Cyber Grid Background","Glitch Art Dimension","Pixel Matrix","Underwater Abyss","Deep Ocean Trench","Coral Reef Landscape","Bioluminescent Ocean","Liquid Void","Clouds Floating Platform","Cloud Nine Sky","Floating Cloud Islands","Soft Cloud Landscape","Cumulus Dream","Gold Dust Particles","Glitter Atmosphere","Sparkle Air","Diamond Dust Haze","Shimmer Fog","Textile Fabric Landscape","Draped Silk Mountains","Fabric Wave Pattern","Draped Material Terrain","Silk Ripples","Ice Palace Interior","Frozen Crystalline World","Icicle Cavern","Frosted Glass Room","Snow Palace","Marble Quarry Massive","Stone Architecture Monumental","Granite Cliff Face","Marble Column Field","Stone Canyon","Luxury Gold Leaf","Gold Foil Everywhere","Gilded Landscape","Gold Dust Coating","Golden Sepia","Hologram Grid","Light Grid Floor","LED Grid Pattern","Neon Grid Lights","Projected Grid","Surreal Melting Landscape","Warped Reality Ground","Twisted Perspective","Impossible Geometry","M.C. Escher Inspired","Transparent Glass World","Clear Crystal Environment","Invisible Walls","Glass Cube Space","Transparent Realm","Shattered Mirror Field","Broken Glass Landscape","Fractured Reality","Shattered Earth","Glass Shards Everywhere","Velvet Draped Space","Fabric Draping Walls","Textile Environment","Soft Fabric World","Plush Interior","Extreme Wind Motion","Windswept Landscape","Hurricane Setting","Tornado Background","Dust Storm","Lightbeam Rays","God Rays Divine","Volumetric Light","Heaven Light Beams","Spotlight Array","Portal Dimension","Wormhole Vortex","Dimensional Rift","Time Vortex","Energy Portal","Giant Flower Field","Oversized Plant World","Botanical Giant","Flower Petal Landscape","Plant Jungle Extreme","Mirrored Kaleidoscope","Fractal Pattern","Symmetrical Madness","Repeating Geometry","Mandala Pattern"],
+      "Atmosphere Effects": ["White Smoke","Heavy Fog","Liquid Drip","Water Splash","Gloss Spill","Sparkle Dust","Shattered Particles","Floating Debris","Light Rays","Volumetric Beams","Glitter Rain","Confetti Burst","Mist Swirl","Chrome Reflection","Neon Glow","Soft Haze","Lens Flare","Mirror Reflection","Subtle Shadow Fade","High Contrast Shine","Liquid Metal Drip","Molten Gold Pour","Chrome Liquid Splash","Mercury Drip Flow","Gold Dust Explosion","Diamond Particle Burst","Pearl Dust Cloud","Gem Sparkle Shower","Shattered Glass Rain","Crystal Fragment Cloud","Broken Mirror Particles","Fractured Prism Dust","Holographic Rainbow Mist","Iridescent Particle Swirl","Color Shifting Haze","Spectrum Prism Dust","Electric Neon Streaks","Plasma Arc Energy","Lightning Bolt Effect","Electrical Discharge","Smoke Explosion Billows","Massive Smoke Cloud","Smoke Tornado","Smoke Vortex Spin","Water Cascade Flood","Wave Explosion Spray","Liquid Burst Torrent","Tsunami Wave Effect","Fire Flame Burst","Lava Eruption Spray","Hot Ash Particles","Magma Glow Aura","Bioluminescent Glow Particles","Glowing Orb Swarm","Light Orb Cluster","Floating Luminous Spheres","Ink Cloud Burst","Paint Explosion Splash","Watercolor Bloom","Pigment Cloud Spread","Snow Blizzard Whirlwind","Frost Crystal Swirl","Ice Shard Cloud","Frozen Particle Storm","Feather Drift Cloud","Feather Explosion Swirl","Feather Snow Fall","Floating Feather Cascade","Confetti Spiral Tornado","Rainbow Confetti Explosion","Metallic Confetti Burst","Hologram Confetti","Dust Storm Apocalypse","Dust Devil Vortex","Sand Storm Swirl","Particle Storm Chaos","Soap Bubble Float Field","Bubble Explosion Burst","Iridescent Bubbles","Rainbow Bubble Swarm","Steam Cloud Billows","Vapor Mist Rising","Fog Bank Dense","Thermal Haze Wave","Flower Petal Rain","Petal Tornado Swirl","Blossom Explosion","Petal Storm Cascade","Fabric Tear Shreds","Cloth Fragment Swirl","Thread Fiber Cloud","Textile Particle Storm","Money Rain Shower","Cash Note Flutter","Dollar Bill Tornado","Currency Swirl","Jewelry Sparkle Burst","Gem Glint Flash","Diamond Shine Cascade","Precious Stone Glimmer"],
+      "Camera Angle": ["Low Angle Power Shot","Centered Symmetry","Wide Angle Dramatic","Close-Up Detail","Dutch Angle Tilt","Bird's Eye View","Three Quarter View","Straight On Editorial","Over The Shoulder","Profile Silhouette","Full Body Wide","Cropped Dramatic","Worm's Eye View","Medium Shot Balance"],
+      "Lighting Style": ["Dramatic Side Light","Soft Diffused","High Key Bright","Low Key Moody","Rim Light Glow","Butterfly Beauty","Split Lighting","Golden Hour Warm","Blue Hour Cool","Neon Color Gel","Studio Strobe","Natural Window Light","Spotlight Focus","Multi-Point Complex"],
+      "Color Palette": ["Monochrome Black","All White Pure","Gold Luxe","Rose Gold Blush","Chrome Silver","Deep Burgundy","Electric Blue","Hot Pink","Emerald Green","Royal Purple","Sunset Orange","Champagne Nude","Ice Blue","Copper Metallic"],
+      "Hair Style": ["Sleek Bun","High Ponytail","Low Ponytail","Top Knot","Pixie Cut","Buzz Cut","Short Waves","Long Waves","Tight Curls","Loose Curls","Big Afro","Mini Afro","Braided Updo","Box Braids","Cornrows","Locs","Faux Locs","Bantu Knots","Space Buns","Side Part Slick","Middle Part Silk","Wet Look Slicked","Crimped Texture","Blunt Bob","Layered Lob","Shaggy Layers","Voluminous Blowout","Finger Waves","Roller Set Curls","Gravity Defying"],
+      "Hair Color": ["Jet Black","Midnight Brown","Espresso","Chestnut Brown","Auburn Red","Copper Red","Strawberry Blonde","Golden Blonde","Platinum Blonde","Silver Grey","Ash Grey","Pure White","Neon Pink","Hot Pink","Electric Purple","Cobalt Blue","Emerald Green","Neon Orange","Two Tone Split","Rainbow Gradient","Blonde Highlights","Red Highlights","Balayage Brown","Ombre Sunset","Holographic Silver","Rose Gold","Pastel Lavender","Honey Blonde","Burgundy Wine","Blue Black"],
+      "Makeup Look": ["No Makeup Clean","Dewy Fresh Face","Glass Skin Glow","Natural Freckles","Editorial Contour","Sculpted Cheekbones","Bold Red Lip","Nude Gloss Lip","Ombre Lip","Dark Vampy Lip","Glossy Lips","Classic Smoky Eye","Cut Crease","Graphic Liner","Floating Liner","Double Wing","Bold Color Eye","Metallic Lid","Glitter Eye","Monochromatic Look","Heavy Blush Flush","No Eyebrow Look","Full Arched Brows","Bleached Brows","Rhinestone Accents","Body Gems","Chrome Makeup","Holographic Highlight","Extreme Contour","Fantasy Editorial"],
+      "Expression / Mood": ["Fierce Stare","Soft Dreamy","Confident Smirk","Power Pose","Eyes Closed Serene","Surprised Wonder","Playful Wink","Stern Gaze","Sultry Look","Laughing Joy","Pensive Thought","Vulnerable Raw","Mysterious Shadow","Commanding Presence","Defiant Edge","Ethereal Distant","Bold Direct","Melancholy Beautiful","Euphoric Energy","Ice Queen Cold"],
+      "Outfit Style": ["Power Suit","Monochrome Coord","Latex Catsuit","Sheer Bodysuit","Corseted Gown","Mini Skirt Set","Tailored Blazer Dress","Oversized Streetwear","Athleisure Set","Denim On Denim","Leather Everything","Sequin Party","Cut Out Dress","Wrap Dress","Statement Coat","Biker Jacket Look","Evening Gown","Crop Top Trousers","Lingerie Inspired","Avant Garde Structural","Draped Fabric","Military Chic","90s Throwback","Y2K Inspired","Bohemian Luxe","Sporty Glam","Sheer Layers","Knit Texture","Printed Statement","Deconstructed Fashion"],
+      "Accessories": ["Chunky Gold Chain","Pearl Necklace","Layered Necklaces","Statement Earrings","Hoop Earrings","Ear Cuffs","Diamond Studs","Stacked Rings","Cocktail Ring","Stacked Bangles","Cuff Bracelet","Wrist Watch","Mini Handbag","Oversized Tote","Clutch Bag","Structured Bag","Sunglasses Oversized","Cat Eye Sunglasses","Tinted Glasses","Hair Clips","Headband Luxury","Fascinator Hat","Wide Brim Hat","Beret Chic","Long Gloves","Fingerless Gloves","Fishnet Tights","Thigh High Boots","Knee High Socks","Body Chain"],
+      "Texture / Finish": ["Glossy Wet Skin","Matte Porcelain","Dewy Glass Skin","Metallic Sheen","Velvet Soft","Satin Smooth","Leather Shine","Latex Mirror","Sequin Sparkle","Crystal Clear","Frosted Iridescent","Oil Slick","Glitter All Over","Feather Soft","Fur Texture","Knit Cozy","Raw Denim","Distressed","Lace Delicate","Sheer Organza","Crushed Velvet","Patent Finish","Holographic Foil","Chrome Reflect","Mesh Net","Embossed Pattern","Studded Detail","Beaded Surface","Printed Silk","Woven Luxury"]
+    };
+
+    // Video platform suffix instructions
+    const videoPlatformSuffixes = {
+      runway: '\n\n[PLATFORM: Runway Gen-3 Alpha]\n[Duration: 8s] [Motion: cinematic dolly, slow push] [Style: luxury editorial, ultra HD] [FPS: 24]',
+      kling:  '\n\n[PLATFORM: Kling AI]\n[Duration: 8s] [Mode: Pro] [Motion: smooth, cinematic] [Camera: slow pan + pull back] [Quality: 1080p]',
+      pika:   '\n\n[PLATFORM: Pika 2.0]\n[Duration: 8s] [Motion strength: 3] [Camera: gentle zoom out] [Guidance scale: 15] [FPS: 24]',
+      sora:   '\n\n[PLATFORM: Sora]\n[Duration: 8s] [Resolution: 1080p] [Style: photorealistic cinematic] [Motion: fluid, editorial pace] [Loop: false]',
+      luma:   '\n\n[PLATFORM: Luma Dream Machine]\n[Duration: 8s] [Camera motion: orbit slow] [Style: hyper-real luxury] [Loop: false] [Quality: high]'
+    };
+    let currentVideoPlatform = 'runway';
+
+    // Platform suffix instructions
+    const platformSuffixes = {
+      standard: '',
+      midjourney: '\n\n--ar 9:16 --v 6.1 --style raw --q 2 --chaos 20',
+      gemini: '\n\nImage ratio: 9:16. Ultra-realistic, cinematic, editorial. Preserve all described details exactly.',
+      dalle: '\n\nGenerate as photorealistic, ultra-detailed, 4K editorial photograph. Aspect ratio 9:16.',
+      runway: '\n\n[Camera: slow dolly push, subtle rotation] [Duration: 5s] [Motion: particles drift, fabric flows] [Style: cinematic, luxury]'
+    };
+
+    // ═══════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════
+    let selections = {};
+    Object.keys(categories).forEach(cat => selections[cat] = []);
+    let lockedCategories = new Set();
+
+    let promptHistory = [];
+    let currentPrompt = '';
+    let currentPlatform = 'standard';
+
+    // ═══════════════════════════════════════════════
+    // INIT CATEGORIES
+    // ═══════════════════════════════════════════════
+    function initCategories() {
+      const container = document.getElementById('categories-container');
+      container.innerHTML = '';
+      Object.entries(categories).forEach(([categoryName, options]) => {
+        const catId = categoryName.replace(/\s+/g,'-');
+        const card = document.createElement('div');
+        card.className = 'category-card p-4';
+        card.innerHTML = `
+          <div class="flex items-center justify-between category-header mb-3">
+            <h3 class="card-label flex items-center gap-2">
+              ${categoryName}
+              <span class="text-white/25 font-normal text-xs" id="count-${catId}" style="font-family:'Inter',sans-serif;">(0)</span>
+            </h3>
+            <button class="lock-btn" data-lock-cat="${categoryName}" title="Lock category — randomizer won't change this">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 11V7a4 4 0 018 0v4M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="options-${catId}">
+            ${options.map(opt => `
+              <button class="option-chip" type="button"
+                data-category="${categoryName}" data-option="${opt}">${opt}</button>
+            `).join('')}
+          </div>`;
+        container.appendChild(card);
+      });
+      document.querySelectorAll('.option-chip').forEach(chip => {
+        chip.addEventListener('click', () => toggleOption(chip));
+      });
+      document.querySelectorAll('.lock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.lockCat;
+          if (lockedCategories.has(cat)) {
+            lockedCategories.delete(cat);
+            btn.classList.remove('locked');
+            btn.title = 'Lock category — randomizer won\'t change this';
+          } else {
+            lockedCategories.add(cat);
+            btn.classList.add('locked');
+            btn.title = 'Locked — click to unlock';
+          }
+        });
+      });
+    }
+
+    function toggleOption(chip) {
+      const cat = chip.dataset.category, opt = chip.dataset.option;
+      const idx = selections[cat].indexOf(opt);
+      if (idx > -1) { selections[cat].splice(idx,1); chip.classList.remove('selected'); }
+      else { selections[cat].push(opt); chip.classList.add('selected'); }
+      updateUI();
+    }
+
+    function updateUI() {
+      Object.keys(categories).forEach(cat => {
+        const el = document.getElementById(`count-${cat.replace(/\s+/g,'-')}`);
+        if (el) el.textContent = `(${selections[cat].length})`;
+      });
+      const total = Object.values(selections).reduce((s,a)=>s+a.length, 0);
+      document.getElementById('selection-count').textContent = total;
+      document.getElementById('generate-btn').disabled = total === 0;
+      document.getElementById('generate-video-btn').disabled = total === 0;
+    }
+
+    // ═══════════════════════════════════════════════
+    // ELITE VALUES
+    // ═══════════════════════════════════════════════
+    function getEliteValues() {
+      return {
+        primaryColor: selectedPalette ? selectedPalette.colors[0] : 'Gold Luxe',
+        accentColor: selectedPalette ? selectedPalette.colors[1] : 'Chrome Silver',
+        thirdColor: selectedPalette && selectedPalette.colors[2] ? selectedPalette.colors[2] : '',
+        brandName: document.getElementById('brand-name-input').value || '[BRAND NAME]',
+        slogan: document.getElementById('slogan-input').value || '[SLOGAN]',
+        logoPlacement: document.getElementById('logo-placement').value,
+        typographyStyle: document.getElementById('typography-style').value,
+        textFinish: document.getElementById('text-finish').value,
+        textPlacement: document.getElementById('text-placement').value,
+        sparkleDirection: document.getElementById('sparkle-direction').value,
+        sparkleIntensity: document.getElementById('sparkle-intensity').value,
+        sparkleType: document.getElementById('sparkle-type').value
+      };
+    }
+
+    // ═══════════════════════════════════════════════
+    // BUILD RAW PROMPT
+    // ═══════════════════════════════════════════════
+    function buildBasePrompt() {
+      const e = getEliteValues();
+      const order = ["Product Type","Scale Concept","Material","Hair Style","Hair Color","Makeup Look","Expression / Mood","Outfit Style","Accessories","Texture / Finish","Model Styling","Pose Interaction","Race / Ethnicity","Skin Tone","Style / Realism","Environment","Atmosphere Effects","Camera Angle","Lighting Style","Color Palette"];
+      const parts = order.filter(c=>selections[c]?.length>0).map(c=>selections[c].join(', '));
+      return `ELITE LUXURY CAMPAIGN BRIEF
+
+🎨 COLOR PALETTE:
+Primary: ${e.primaryColor}
+Accent: ${e.accentColor}${e.thirdColor ? `\nThird Color: ${e.thirdColor}` : ''}
+High contrast color harmony, luxury color grading, premium tonal balance.
+
+🏷 BRAND IDENTITY:
+Brand: "${e.brandName}"
+Slogan: "${e.slogan}"
+Logo Placement: ${e.logoPlacement}
+
+🔠 TYPOGRAPHY:
+Style: ${e.typographyStyle}
+Text Finish: ${e.textFinish}
+Placement: ${e.textPlacement}
+
+✨ SPARKLE EFFECTS:
+Direction: ${e.sparkleDirection}°
+Intensity: ${e.sparkleIntensity}
+Type: ${e.sparkleType}
+Light reflections follow sparkle direction realistically with cinematic highlights.
+
+📸 CAMPAIGN PHOTOGRAPHY SPECS:
+${parts.join('. ')}
+
+PRODUCTION NOTES:
+Ultra surreal luxury product editorial campaign. Monumental scale, magazine quality, 8K resolution, professional studio lighting, fashion photography, Vogue aesthetic. Physically grounded shadows, extreme scale contrast, hyper-detailed realism, billboard-ready production.`;
+    }
+
+    // ═══════════════════════════════════════════════
+    // PLATFORM FORMAT
+    // ═══════════════════════════════════════════════
+    function formatForPlatform(base, platform) {
+      return base + (platformSuffixes[platform] || '');
+    }
+
+    // ═══════════════════════════════════════════════
+    // SHOW OUTPUT
+    // ═══════════════════════════════════════════════
+    function showOutput(promptText) {
+      currentPrompt = promptText;
+      const section = document.getElementById('output-section');
+      const el = document.getElementById('output-text');
+      el.textContent = promptText;
+      document.getElementById('char-count').textContent = `${promptText.length} chars`;
+      section.classList.remove('hidden');
+      setTimeout(()=>section.scrollIntoView({behavior:'smooth',block:'start'}), 100);
+      addToHistory(promptText);
+      document.getElementById('jump-btn').classList.add('visible');
+    }
+
+    // ═══════════════════════════════════════════════
+    // HISTORY
+    // ═══════════════════════════════════════════════
+    function addToHistory(prompt) {
+      const ts = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      promptHistory.unshift({ prompt, ts, preview: prompt.substring(0,120)+'...' });
+      if (promptHistory.length > 5) promptHistory.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const badge = document.getElementById('history-badge');
+      badge.textContent = promptHistory.length;
+      badge.classList.toggle('hidden', promptHistory.length === 0);
+      if (promptHistory.length === 0) {
+        list.innerHTML = '<p class="text-white/30 text-xs italic" style="font-family:\'Inter\',sans-serif;">No history yet — generate your first prompt!</p>';
+        return;
+      }
+      list.innerHTML = promptHistory.map((h,i) => `
+        <div class="history-item" onclick="loadFromHistory(${i})">
+          <div class="history-time">⏱ ${h.ts}</div>
+          <div>${h.preview}</div>
+        </div>`).join('');
+    }
+
+    function loadFromHistory(idx) {
+      const h = promptHistory[idx];
+      showOutput(h.prompt);
+      document.getElementById('history-panel').classList.add('hidden');
+    }
+
+    // ═══════════════════════════════════════════════
+    // COPY / DOWNLOAD / SHARE
+    // ═══════════════════════════════════════════════
+    function copyText(text) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(()=>toast('✓ Copied to clipboard!')).catch(()=>fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('✓ Copied!'); } catch(e){}
+      document.body.removeChild(ta);
+    }
+
+    function downloadPrompt(text) {
+      const blob = new Blob([text], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `luxury-editorial-prompt-${Date.now()}.txt`;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast('✓ Downloaded!');
+    }
+
+    function sharePrompt(text) {
+      if (navigator.share) {
+        navigator.share({ title: 'Luxury Editorial Prompt', text }).catch(()=>{});
+      } else {
+        copyText(text);
+        toast('✓ Link copied — paste anywhere!');
+      }
+    }
+
+    // ═══════════════════════════════════════════════
+    // TOAST
+    // ═══════════════════════════════════════════════
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 2500);
+    }
+
+    // ═══════════════════════════════════════════════
+    // AI REFINEMENT
+    // ═══════════════════════════════════════════════
+    const refineInstructions = {
+      elevate: 'Rewrite this AI image generation prompt to feel more lavish, opulent, and ultra-luxury editorial. Use richer descriptor language, add premium material details, and elevate the fashion and aesthetic language. Keep the same core concept and all factual details.',
+      cinematic: 'Rewrite this AI image generation prompt to be more cinematic and visually dramatic. Add camera language, lighting drama, depth of field notes, and motion-picture quality descriptors. Keep the same core concept.',
+      surreal: 'Rewrite this AI image generation prompt to push further into surrealism and impossible beauty. Make the scale, environment, and effects more dreamlike and boundary-breaking. Keep the same core concept.',
+      concise: 'Rewrite this AI image generation prompt to be much more concise — under 200 words — while keeping all the most important visual details. Remove redundancy and keep the core aesthetic intact.'
+    };
+
+    async function refinePrompt(mode) {
+      if (!currentPrompt) return;
+      const btn = document.getElementById(`refine-${mode}-btn`);
+      const spinner = document.getElementById(`spinner-${mode}`);
+      btn.disabled = true; spinner.classList.remove('hidden');
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1000,
+            messages: [{
+              role: 'user',
+              content: `${refineInstructions[mode]}\n\nOriginal prompt:\n${currentPrompt}\n\nReturn ONLY the rewritten prompt with no explanation or preamble.`
+            }]
+          })
+        });
+        const data = await res.json();
+        const refined = data.content?.[0]?.text || '';
+        if (refined) {
+          const formatted = formatForPlatform(refined, currentPlatform);
+          showOutput(formatted);
+          toast('✦ AI refinement applied!');
+        }
+      } catch(err) {
+        toast('⚠ Refinement failed — try again');
+      } finally {
+        btn.disabled = false; spinner.classList.add('hidden');
+      }
+    }
+
+    // ═══════════════════════════════════════════════
+    // VARIATIONS
+    // ═══════════════════════════════════════════════
+    async function generateVariations() {
+      if (!currentPrompt) return;
+      const btn = document.getElementById('gen-variations-btn');
+      const spinner = document.getElementById('spinner-variations');
+      const container = document.getElementById('variations-container');
+      btn.disabled = true; spinner.classList.remove('hidden');
+      container.innerHTML = '<p class="text-white/30 text-xs italic" style="font-family:\'Inter\',sans-serif;">Generating 3 unique variations...</p>';
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1000,
+            messages: [{
+              role: 'user',
+              content: `Create exactly 3 distinct variations of this AI image generation prompt. Each should explore a different creative angle, mood, or interpretation while keeping the same product and brand. Make each variation 3-4 sentences.
+
+Return ONLY valid JSON in this exact format — no preamble, no markdown:
+{"variations":["variation 1 text","variation 2 text","variation 3 text"]}
+
+Original prompt:
+${currentPrompt}`
+            }]
+          })
+        });
+        const data = await res.json();
+        let raw = data.content?.[0]?.text || '{}';
+        raw = raw.replace(/```json|```/g,'').trim();
+        const parsed = JSON.parse(raw);
+        const vars = parsed.variations || [];
+        if (vars.length) {
+          container.innerHTML = vars.map((v,i) => `
+            <div class="variation-card">
+              <div class="variation-label">Variation ${i+1}</div>
+              <p class="prompt-text text-sm mb-3">${v}</p>
+              <div class="flex gap-2">
+                <button onclick="useVariation(this)" data-text="${v.replace(/"/g,'&quot;')}" class="action-btn text-xs">Use This</button>
+                <button onclick="copyText('${v.replace(/'/g,"\\'")}'); toast('✓ Copied!')" class="action-btn text-xs">Copy</button>
+              </div>
+            </div>`).join('');
+        }
+        toast('✦ 3 variations ready!');
+      } catch(err) {
+        container.innerHTML = '<p class="text-red-400/60 text-xs italic" style="font-family:\'Inter\',sans-serif;">Failed to generate variations. Try again.</p>';
+      } finally {
+        btn.disabled = false; spinner.classList.add('hidden');
+      }
+    }
+
+    function useVariation(btn) {
+      const text = btn.dataset.text;
+      showOutput(text);
+      toast('✦ Variation loaded!');
+    }
+
+    // ═══════════════════════════════════════════════
+    // VIDEO GENERATION
+    // ═══════════════════════════════════════════════
+    let currentVideoPrompt = '';
+
+    async function generateVideoPrompt() {
+      const base = buildBasePrompt();
+      const section = document.getElementById('video-output-section');
+      const generating = document.getElementById('video-generating');
+      const blocks = document.getElementById('video-output-blocks');
+      const btn = document.getElementById('generate-video-btn');
+
+      section.classList.remove('hidden');
+      generating.classList.remove('hidden');
+      blocks.classList.add('opacity-0');
+      btn.disabled = true;
+      setTimeout(()=>section.scrollIntoView({behavior:'smooth',block:'start'}), 100);
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1000,
+            messages: [{
+              role: 'user',
+              content: `You are a luxury fashion film director and voiceover writer. Based on this editorial brief, write an 8-second video prompt with 5 sections.
+
+Return ONLY valid JSON — no markdown, no preamble:
+{
+  "scene": "2-3 sentence description of the opening scene, subject, product, and environment. Ultra cinematic, luxury editorial.",
+  "camera": "Exact 8-second camera movement breakdown. Format: 0-2s: [movement], 2-5s: [movement], 5-8s: [movement]. Include lens type, speed, angle.",
+  "voiceover": "The spoken voiceover script word-for-word. 1-3 punchy luxury sentences. Spoken tone: sultry, commanding, editorial. Brand name must appear.",
+  "effects": "Particle effects, motion blur, color grading, light leaks, fabric motion, atmosphere layers active during the 8 seconds.",
+  "sound": "Music mood, tempo BPM range, instrument palette, sound design elements (whoosh, sparkle hits, bass drop timing)."
+}
+
+Editorial Brief:
+${base}`
+            }]
+          })
+        });
+
+        const data = await res.json();
+        let raw = data.content?.[0]?.text || '{}';
+        raw = raw.replace(/```json|```/g,'').trim();
+        const parsed = JSON.parse(raw);
+
+        document.getElementById('video-scene').textContent = parsed.scene || '';
+        document.getElementById('video-camera').textContent = parsed.camera || '';
+        document.getElementById('video-voiceover').textContent = parsed.voiceover || '';
+        document.getElementById('video-effects').textContent = parsed.effects || '';
+        document.getElementById('video-sound').textContent = parsed.sound || '';
+
+        currentVideoPrompt = `🎬 8-SECOND VIDEO PROMPT\n\nSCENE SETUP:\n${parsed.scene}\n\nCAMERA MOVEMENT:\n${parsed.camera}\n\nVOICEOVER SCRIPT:\n${parsed.voiceover}\n\nATMOSPHERE & MOTION:\n${parsed.effects}\n\nSOUND & MOOD:\n${parsed.sound}` + (videoPlatformSuffixes[currentVideoPlatform] || '');
+        document.getElementById('video-char-count').textContent = `${currentVideoPrompt.length} chars`;
+
+        generating.classList.add('hidden');
+        blocks.classList.remove('opacity-0');
+        toast('🎬 Video prompt ready!');
+        document.getElementById('jump-btn').classList.add('visible');
+
+      } catch(err) {
+        generating.classList.add('hidden');
+        blocks.classList.remove('opacity-0');
+        document.getElementById('video-scene').textContent = 'Generation failed — check your selections and try again.';
+        toast('⚠ Video generation failed');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Video AI refine
+    const videoRefineInstructions = {
+      dramatic: 'Rewrite this 8-second luxury video script to be more explosive and dramatic. Amplify the tension, scale, and cinematic impact. Keep the same JSON structure with scene, camera, voiceover, effects, sound keys.',
+      luxury: 'Rewrite this 8-second video script to feel more opulent and ultra-luxury. Elevate the language, add richer material details, and make the voiceover feel like a high-end perfume ad. Keep the same JSON structure.',
+      tiktok: 'Rewrite this 8-second video script with high-energy TikTok pacing. Faster cuts, punchier voiceover, trend-forward sound. Keep it luxury but make it viral-ready. Keep the same JSON structure with scene, camera, voiceover, effects, sound keys.'
+    };
+
+    async function refineVideoPrompt(mode) {
+      if (!currentVideoPrompt) return;
+      const btn = document.getElementById(`vrefine-${mode}-btn`);
+      const spinner = document.getElementById(`vspinner-${mode}`);
+      btn.disabled = true; spinner.classList.remove('hidden');
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1000,
+            messages: [{
+              role: 'user',
+              content: `${videoRefineInstructions[mode]}\n\nReturn ONLY valid JSON with keys: scene, camera, voiceover, effects, sound. No markdown.\n\nCurrent script:\n${currentVideoPrompt}`
+            }]
+          })
+        });
+
+        const data = await res.json();
+        let raw = data.content?.[0]?.text || '{}';
+        raw = raw.replace(/```json|```/g,'').trim();
+        const parsed = JSON.parse(raw);
+
+        if (parsed.scene) document.getElementById('video-scene').textContent = parsed.scene;
+        if (parsed.camera) document.getElementById('video-camera').textContent = parsed.camera;
+        if (parsed.voiceover) document.getElementById('video-voiceover').textContent = parsed.voiceover;
+        if (parsed.effects) document.getElementById('video-effects').textContent = parsed.effects;
+        if (parsed.sound) document.getElementById('video-sound').textContent = parsed.sound;
+
+        currentVideoPrompt = `🎬 8-SECOND VIDEO PROMPT\n\nSCENE SETUP:\n${parsed.scene}\n\nCAMERA MOVEMENT:\n${parsed.camera}\n\nVOICEOVER SCRIPT:\n${parsed.voiceover}\n\nATMOSPHERE & MOTION:\n${parsed.effects}\n\nSOUND & MOOD:\n${parsed.sound}` + (videoPlatformSuffixes[currentVideoPlatform] || '');
+        document.getElementById('video-char-count').textContent = `${currentVideoPrompt.length} chars`;
+        toast('✦ Video refined!');
+
+      } catch(err) {
+        toast('⚠ Refinement failed — try again');
+      } finally {
+        btn.disabled = false; spinner.classList.add('hidden');
+      }
+    }
+
+    // ═══════════════════════════════════════════════
+    // RANDOMIZE / CLEAR
+    // ═══════════════════════════════════════════════
+    function randomize() {
+      // Clear only unlocked categories
+      Object.keys(selections).forEach(cat=>{
+        if (!lockedCategories.has(cat)) selections[cat]=[];
+      });
+      // Clear chip highlights for unlocked categories
+      document.querySelectorAll('.option-chip').forEach(c=>{
+        if (!lockedCategories.has(c.dataset.category)) c.classList.remove('selected');
+      });
+      // Pick random options for unlocked categories
+      Object.entries(categories).forEach(([cat, opts])=>{
+        if (lockedCategories.has(cat)) return;
+        const count = Math.floor(Math.random()*2)+1;
+        const picked = [...opts].sort(()=>Math.random()-0.5).slice(0,count);
+        picked.forEach(opt=>{ selections[cat].push(opt); });
+      });
+      // Also randomize typography dropdowns if not locked
+      const typoLocked = lockedCategories.has('__typography');
+      if (!typoLocked) {
+        ['typography-style','text-finish','text-placement'].forEach(id => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          Array.from(sel.options).forEach(o => o.selected = false);
+          const randIdx = Math.floor(Math.random() * sel.options.length);
+          sel.options[randIdx].selected = true;
+          // Scroll the listbox to show the selected option
+          sel.scrollTop = (randIdx / sel.options.length) * sel.scrollHeight;
+        });
+      }
+      // Re-highlight chips
+      document.querySelectorAll('.option-chip').forEach(chip=>{
+        const cat = chip.dataset.category;
+        const opt = chip.dataset.option;
+        if(selections[cat] && selections[cat].includes(opt)){
+          chip.classList.add('selected');
+        }
+      });
+      updateUI();
+    }
+
+    function clearAll() {
+      Object.keys(selections).forEach(cat=>selections[cat]=[]);
+      document.querySelectorAll('.option-chip.selected').forEach(c=>c.classList.remove('selected'));
+      document.getElementById('output-section').classList.add('hidden');
+      document.getElementById('variations-container').innerHTML = '<p class="text-white/30 text-xs italic" style="font-family:\'Inter\',sans-serif;">Hit the button to get 3 unique takes on your prompt.</p>';
+      currentPrompt = '';
+      updateUI();
+    }
+
+    // ═══════════════════════════════════════════════
+    // EVENT LISTENERS
+    // ═══════════════════════════════════════════════
+    function init() {
+      initCategories();
+      initPalettes();
+      initPresets();
+      updateUI();
+
+      document.getElementById('sparkle-direction').addEventListener('input', e=>{
+        document.getElementById('sparkle-degree-display').textContent = e.target.value;
+      });
+
+      document.getElementById('generate-btn').addEventListener('click', ()=>{
+        const base = buildBasePrompt();
+        const formatted = formatForPlatform(base, currentPlatform);
+        showOutput(formatted);
+      });
+
+      document.getElementById('copy-btn').addEventListener('click', ()=>{
+        copyText(document.getElementById('output-text').textContent);
+      });
+
+      document.getElementById('download-btn').addEventListener('click', ()=>{
+        downloadPrompt(document.getElementById('output-text').textContent);
+      });
+
+      document.getElementById('share-btn').addEventListener('click', ()=>{
+        sharePrompt(document.getElementById('output-text').textContent);
+      });
+
+      document.getElementById('random-btn').addEventListener('click', randomize);
+      document.getElementById('clear-all-btn').addEventListener('click', clearAll);
+
+      document.getElementById('history-toggle-btn').addEventListener('click', ()=>{
+        document.getElementById('history-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('clear-history-btn').addEventListener('click', ()=>{
+        promptHistory = [];
+        renderHistory();
+        toast('History cleared');
+      });
+
+      // Platform tabs
+      document.querySelectorAll('.platform-tab').forEach(tab=>{
+        tab.addEventListener('click', ()=>{
+          document.querySelectorAll('.platform-tab').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          currentPlatform = tab.dataset.platform;
+          if (currentPrompt) {
+            const base = buildBasePrompt();
+            const formatted = formatForPlatform(base, currentPlatform);
+            document.getElementById('output-text').textContent = formatted;
+            document.getElementById('char-count').textContent = `${formatted.length} chars`;
+          }
+        });
+      });
+
+      // AI Refine buttons
+      document.querySelectorAll('.ai-refine-btn[data-mode]').forEach(btn=>{
+        btn.addEventListener('click', ()=>refinePrompt(btn.dataset.mode));
+      });
+
+      document.getElementById('generate-video-btn').addEventListener('click', generateVideoPrompt);
+
+      document.getElementById('video-copy-btn').addEventListener('click', ()=>{
+        copyText(currentVideoPrompt);
+      });
+
+      document.getElementById('video-download-btn').addEventListener('click', ()=>{
+        downloadPrompt(currentVideoPrompt);
+      });
+
+      document.querySelectorAll('[data-vmode]').forEach(btn=>{
+        btn.addEventListener('click', ()=>refineVideoPrompt(btn.dataset.vmode));
+      });
+
+      document.getElementById('gen-variations-btn').addEventListener('click', generateVariations);
+
+      // Vibe builder
+      document.getElementById('vibe-generate-btn').addEventListener('click', buildFromVibe);
+      document.getElementById('vibe-clear-btn').addEventListener('click', () => {
+        document.getElementById('vibe-input').value = '';
+      });
+
+      // Save build
+      document.getElementById('save-build-btn').addEventListener('click', saveCurrentBuild);
+
+      // Load saved builds on init
+      renderSavedBuilds();
+
+      // Scroll to top button
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Show scroll-top after user scrolls down
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      });
+
+      // Jump to output button
+      const jumpBtn = document.getElementById('jump-btn');
+      jumpBtn.addEventListener('click', () => {
+        const photoOut = document.getElementById('output-section');
+        const videoOut = document.getElementById('video-output-section');
+        const target = !videoOut.classList.contains('hidden') ? videoOut
+                      : !photoOut.classList.contains('hidden') ? photoOut
+                      : null;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Video platform tabs
+      document.querySelectorAll('.video-platform-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.video-platform-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentVideoPlatform = tab.dataset.vplatform;
+          if (currentVideoPrompt) {
+            const idx = currentVideoPrompt.indexOf('\n\n[PLATFORM:');
+            const base = idx !== -1 ? currentVideoPrompt.substring(0, idx) : currentVideoPrompt;
+            currentVideoPrompt = base + (videoPlatformSuffixes[currentVideoPlatform] || '');
+            document.getElementById('video-char-count').textContent = currentVideoPrompt.length + ' chars';
+          }
+          toast('Format: ' + tab.textContent.trim());
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════════════
+    // STYLE PRESETS
+    // ═══════════════════════════════════════════════
+    const stylePresets = [
+      {
+        name: 'Vogue Cover', emoji: '👑',
+        palette: 0, // Gold Luxe
+        selections: {
+          "Product Type": ["Perfume Bottle"],
+          "Scale Concept": ["Monumental Beside Model"],
+          "Material": ["Molten Gold","Glossy Glass"],
+          "Model Styling": ["Sleek Bun","Glam Dress","Metallic Face Makeup"],
+          "Pose Interaction": ["Power Stance"],
+          "Race / Ethnicity": ["African American"],
+          "Skin Tone": ["Deep"],
+          "Style / Realism": ["Hyper Realistic","High Fashion Editorial"],
+          "Environment": ["Black Void"],
+          "Atmosphere Effects": ["Gold Dust Explosion","Sparkle Dust"],
+          "Camera Angle": ["Centered Symmetry"],
+          "Lighting Style": ["Butterfly Beauty"],
+          "Color Palette": ["Gold Luxe"]
+        }
+      },
+      {
+        name: 'Dark Surreal', emoji: '🌑',
+        palette: 3, // Midnight Black
+        selections: {
+          "Product Type": ["Giant Diamond"],
+          "Scale Concept": ["Product Dwarfs Skyscraper"],
+          "Material": ["Mirrored Obsidian","Chrome Metallic"],
+          "Model Styling": ["Chrome Silver Body","Architectural Hair"],
+          "Pose Interaction": ["Suspended In Air"],
+          "Race / Ethnicity": ["European"],
+          "Skin Tone": ["Fair"],
+          "Style / Realism": ["Surreal Art","Cinematic Realism"],
+          "Environment": ["Shattered Mirror Field"],
+          "Atmosphere Effects": ["Shattered Glass Rain","Electric Neon Streaks"],
+          "Camera Angle": ["Low Angle Power Shot"],
+          "Lighting Style": ["Low Key Moody"],
+          "Color Palette": ["Monochrome Black"]
+        }
+      },
+      {
+        name: 'TikTok Glam', emoji: '📱',
+        palette: 10, // Holographic
+        selections: {
+          "Product Type": ["Lip Gloss"],
+          "Scale Concept": ["Model Emerging From Product"],
+          "Material": ["Holographic Finish","Glitter Coated"],
+          "Model Styling": ["High Ponytail","Glitter Explosion Coverage","Extreme Height Heels"],
+          "Pose Interaction": ["Leaping Away"],
+          "Race / Ethnicity": ["Latin American"],
+          "Skin Tone": ["Tan"],
+          "Style / Realism": ["Ultra Photorealistic"],
+          "Environment": ["Neon Grid Dimension"],
+          "Atmosphere Effects": ["Holographic Rainbow Mist","Confetti Spiral Tornado"],
+          "Camera Angle": ["Dutch Angle Tilt"],
+          "Lighting Style": ["Neon Color Gel"],
+          "Color Palette": ["Hot Pink"]
+        }
+      },
+      {
+        name: 'Luxury Desert', emoji: '🏜️',
+        palette: 11, // Desert Sand
+        selections: {
+          "Product Type": ["Handbag"],
+          "Scale Concept": ["Product In Desert"],
+          "Material": ["Croc Embossed","Gold Metallic"],
+          "Model Styling": ["Braided Crown","Power Suit"],
+          "Pose Interaction": ["Walking Past"],
+          "Race / Ethnicity": ["Middle Eastern"],
+          "Skin Tone": ["Olive"],
+          "Style / Realism": ["Luxury Catalog","Studio Realism"],
+          "Environment": ["Desert Landscape"],
+          "Atmosphere Effects": ["Dust Storm Apocalypse","Gold Dust Explosion"],
+          "Camera Angle": ["Three Quarter View"],
+          "Lighting Style": ["Golden Hour Warm"],
+          "Color Palette": ["Champagne Nude"]
+        }
+      },
+      {
+        name: 'Cyber Queen', emoji: '⚡',
+        palette: 9, // Neon Cyber
+        selections: {
+          "Product Type": ["Sneaker"],
+          "Scale Concept": ["Product Floats Above City"],
+          "Material": ["Neon Plasma","Chrome Liquid"],
+          "Model Styling": ["Neon Cyberpunk Hair","Mirror Reflective Bodysuit","Platform Boots Towering"],
+          "Pose Interaction": ["Backflip Over Product"],
+          "Race / Ethnicity": ["East Asian"],
+          "Skin Tone": ["Light"],
+          "Style / Realism": ["Ultra High Definition CGI"],
+          "Environment": ["Neon Grid Dimension","City Skyline Night"],
+          "Atmosphere Effects": ["Electric Neon Streaks","Plasma Arc Energy"],
+          "Camera Angle": ["Wide Angle Dramatic"],
+          "Lighting Style": ["Neon Color Gel"],
+          "Color Palette": ["Electric Blue"]
+        }
+      },
+      {
+        name: 'Rose Royale', emoji: '🌸',
+        palette: 1, // Rose Gold
+        selections: {
+          "Product Type": ["Eyeshadow Palette"],
+          "Scale Concept": ["Stacked Products Tower"],
+          "Material": ["Velvet","Rose Gold Shimmer","Pearl Essence"],
+          "Model Styling": ["Loose Waves","Pearl Encrusted Gown","Diamond Face Gems"],
+          "Pose Interaction": ["Reclining Pose"],
+          "Race / Ethnicity": ["Southeast Asian"],
+          "Skin Tone": ["Golden"],
+          "Style / Realism": ["High Fashion Editorial","Vogue Magazine"],
+          "Environment": ["Pink Dreamscape"],
+          "Atmosphere Effects": ["Flower Petal Rain","Pearl Dust Cloud"],
+          "Camera Angle": ["Centered Symmetry"],
+          "Lighting Style": ["Soft Diffused"],
+          "Color Palette": ["Rose Gold Blush"]
+        }
+      },
+      {
+        name: 'Ice Empress', emoji: '❄️',
+        palette: 13, // Arctic Frost
+        selections: {
+          "Product Type": ["Crystal Geode"],
+          "Scale Concept": ["Model Inside Transparent Product"],
+          "Material": ["Crystalline Ice","Frosted Glass","Cut Crystal"],
+          "Model Styling": ["Long Straight","Crystalline Outfit"],
+          "Pose Interaction": ["Emerging From Opening"],
+          "Race / Ethnicity": ["European"],
+          "Skin Tone": ["Porcelain"],
+          "Style / Realism": ["Hyper Realistic","Cinematic Realism"],
+          "Environment": ["Ice Palace Interior"],
+          "Atmosphere Effects": ["Frost Crystal Swirl","Ice Shard Cloud"],
+          "Camera Angle": ["Full Body Wide"],
+          "Lighting Style": ["High Key Bright"],
+          "Color Palette": ["Ice Blue"]
+        }
+      },
+      {
+        name: 'Money Moves', emoji: '💰',
+        palette: 0, // Gold Luxe
+        selections: {
+          "Product Type": ["Money Stack"],
+          "Scale Concept": ["Model Sitting On Product"],
+          "Material": ["Gold Metallic","Sequin Covered"],
+          "Model Styling": ["Afro","Money Embedded Outfit","Gold Facial Art"],
+          "Pose Interaction": ["Cross Legged On Product"],
+          "Race / Ethnicity": ["African American"],
+          "Skin Tone": ["Dark"],
+          "Style / Realism": ["Hyper Realistic"],
+          "Environment": ["Liquid Gold Pool"],
+          "Atmosphere Effects": ["Money Rain Shower","Gold Dust Explosion"],
+          "Camera Angle": ["Low Angle Power Shot"],
+          "Lighting Style": ["Dramatic Side Light"],
+          "Color Palette": ["Gold Luxe"]
+        }
+      },
+      {
+        name: 'Emerald Noir', emoji: '💚',
+        palette: 5, // Emerald Glam
+        selections: {
+          "Product Type": ["Champagne Bottle"],
+          "Scale Concept": ["Liquid Explosion"],
+          "Material": ["Molten Glass","Holographic Rainbow"],
+          "Model Styling": ["Short Pixie Cut","Latex Bodysuit"],
+          "Pose Interaction": ["Arched Backward Extreme"],
+          "Race / Ethnicity": ["Sub-Saharan African"],
+          "Skin Tone": ["Ebony"],
+          "Style / Realism": ["Theatrical Dramatic","Avant Garde"],
+          "Environment": ["Black Void"],
+          "Atmosphere Effects": ["Water Cascade Flood","Bioluminescent Glow Particles"],
+          "Camera Angle": ["Bird's Eye View"],
+          "Lighting Style": ["Rim Light Glow"],
+          "Color Palette": ["Emerald Green"]
+        }
+      },
+      {
+        name: 'Soft Glam', emoji: '🤍',
+        palette: 12, // Blush & Cream
+        selections: {
+          "Product Type": ["Body Lotion Jar"],
+          "Scale Concept": ["Monumental Beside Model"],
+          "Material": ["Satin","Pearl Essence"],
+          "Model Styling": ["Curly Volume","Sheer Overlay Gown"],
+          "Pose Interaction": ["Side Profile Pose"],
+          "Race / Ethnicity": ["Caribbean"],
+          "Skin Tone": ["Honey Toned"],
+          "Style / Realism": ["Studio Realism","Luxury Catalog"],
+          "Environment": ["Soft Cloud Landscape"],
+          "Atmosphere Effects": ["Feather Drift Cloud","Soap Bubble Float Field"],
+          "Camera Angle": ["Medium Shot Balance"],
+          "Lighting Style": ["Butterfly Beauty"],
+          "Color Palette": ["Champagne Nude"]
+        }
+      },
+      {
+        name: 'Moto Savage', emoji: '🖤',
+        palette: 15, // Copper & Noir
+        selections: {
+          "Product Type": ["Designer Boot"],
+          "Scale Concept": ["Product As Furniture"],
+          "Material": ["Patent Leather","Carbon Fiber","Chrome Metallic"],
+          "Model Styling": ["Short Pixie Cut","Oversized Blazer","Spike Coverage"],
+          "Pose Interaction": ["Leaning"],
+          "Race / Ethnicity": ["Mediterranean"],
+          "Skin Tone": ["Olive"],
+          "Style / Realism": ["Cinematic Realism"],
+          "Environment": ["Neon Alley"],
+          "Atmosphere Effects": ["Smoke Explosion Billows","Electric Neon Streaks"],
+          "Camera Angle": ["Dutch Angle Tilt"],
+          "Lighting Style": ["Split Lighting"],
+          "Color Palette": ["Deep Burgundy"]
+        }
+      },
+      {
+        name: 'Ocean Deity', emoji: '🌊',
+        palette: 6, // Ocean Blue
+        selections: {
+          "Product Type": ["Massive Pearl"],
+          "Scale Concept": ["Product In Ocean"],
+          "Material": ["Iridescent Shimmer","Liquid Mirror","Bioluminescent"],
+          "Model Styling": ["Wet Hair Look","Transparent Skirt"],
+          "Pose Interaction": ["Standing In Liquid"],
+          "Race / Ethnicity": ["Pacific Islander"],
+          "Skin Tone": ["Bronze Glow"],
+          "Style / Realism": ["Hyper Realistic","Surreal Art"],
+          "Environment": ["Bioluminescent Ocean"],
+          "Atmosphere Effects": ["Wave Explosion Spray","Iridescent Bubbles"],
+          "Camera Angle": ["Wide Angle Dramatic"],
+          "Lighting Style": ["Blue Hour Cool"],
+          "Color Palette": ["Ice Blue"]
+        }
+      },
+      {
+        name: 'Fierce Street', emoji: '🔥',
+        palette: 7, // Fire & Ice
+        selections: {
+          "Product Type": ["Sneaker"],
+          "Scale Concept": ["Giant Logo Pedestal"],
+          "Material": ["Chrome Liquid","Neon Glow"],
+          "Model Styling": ["High Ponytail","Streetwear Outfit","Neon Face Paint"],
+          "Pose Interaction": ["Power Stance"],
+          "Race / Ethnicity": ["Latin American"],
+          "Skin Tone": ["Caramel"],
+          "Style / Realism": ["Ultra Photorealistic"],
+          "Environment": ["City Skyline Night"],
+          "Atmosphere Effects": ["Fire Flame Burst","Smoke Tornado"],
+          "Camera Angle": ["Low Angle Power Shot"],
+          "Lighting Style": ["Dramatic Side Light"],
+          "Color Palette": ["Hot Pink"]
+        }
+      },
+      {
+        name: 'Hologram Diva', emoji: '🌈',
+        palette: 10, // Holographic
+        selections: {
+          "Product Type": ["Holographic Prism"],
+          "Scale Concept": ["Floating Product"],
+          "Material": ["Holographic Finish","Iridescent Shimmer","Prismatic Crystal"],
+          "Model Styling": ["Holographic Extensions","Color Shifting Outfit","Platform Boots Towering"],
+          "Pose Interaction": ["Floating"],
+          "Race / Ethnicity": ["Mixed Heritage"],
+          "Skin Tone": ["Golden"],
+          "Style / Realism": ["Avant Garde","Ultra High Definition CGI"],
+          "Environment": ["Aurora Borealis Sky"],
+          "Atmosphere Effects": ["Holographic Rainbow Mist","Iridescent Particle Swirl"],
+          "Camera Angle": ["Centered Symmetry"],
+          "Lighting Style": ["Multi-Point Complex"],
+          "Color Palette": ["Chrome Silver"]
+        }
+      },
+      {
+        name: 'Mocha Royale', emoji: '☕',
+        palette: 8, // Mocha Luxe
+        selections: {
+          "Product Type": ["Makeup Box"],
+          "Scale Concept": ["Monumental Beside Model"],
+          "Material": ["Velvet","Brushed Gold","Leather Suede"],
+          "Model Styling": ["Braided Crown","Glam Dress","Gold Facial Art"],
+          "Pose Interaction": ["Back Arched Editorial"],
+          "Race / Ethnicity": ["East African"],
+          "Skin Tone": ["Chocolate"],
+          "Style / Realism": ["Vogue Magazine","Hyper Realistic"],
+          "Environment": ["Luxury Penthouse"],
+          "Atmosphere Effects": ["Gold Dust Explosion","Feather Drift Cloud"],
+          "Camera Angle": ["Three Quarter View"],
+          "Lighting Style": ["Golden Hour Warm"],
+          "Color Palette": ["Gold Luxe"]
+        }
+      }
+    ];
+
+    let activePresetIdx = null;
+
+    function initPresets() {
+      const grid = document.getElementById('presets-grid');
+      grid.innerHTML = '';
+      stylePresets.forEach((preset, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.presetIdx = idx;
+        btn.style.cssText = `
+          display:flex; flex-direction:column; align-items:center; justify-content:center;
+          gap:5px; padding:10px 8px;
+          background:rgba(255,255,255,0.03);
+          border:1px solid rgba(212,175,55,0.14);
+          border-radius:12px; cursor:pointer;
+          transition:all 0.25s ease; width:100%;
+          font-family:'Inter',sans-serif;
+        `;
+        btn.innerHTML = `
+          <span style="font-size:1.4rem;line-height:1;">${preset.emoji}</span>
+          <span style="font-size:0.62rem;color:rgba(255,255,255,0.65);text-align:center;line-height:1.3;">${preset.name}</span>
+        `;
+        btn.addEventListener('click', () => applyPreset(idx));
+        grid.appendChild(btn);
+      });
+
+      // Toggle collapse
+      document.getElementById('presets-toggle').addEventListener('click', () => {
+        const panel = document.getElementById('presets-panel');
+        const chevron = document.getElementById('presets-chevron');
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+
+    function applyPreset(idx) {
+      const preset = stylePresets[idx];
+      activePresetIdx = idx;
+
+      // Wipe all current selections
+      Object.keys(selections).forEach(cat => selections[cat] = []);
+      document.querySelectorAll('.option-chip.selected').forEach(c => c.classList.remove('selected'));
+
+      // Load preset selections
+      Object.entries(preset.selections).forEach(([cat, opts]) => {
+        if (!selections[cat]) selections[cat] = [];
+        opts.forEach(opt => {
+          selections[cat].push(opt);
+        });
+      });
+
+      // Highlight chips
+      document.querySelectorAll('.option-chip').forEach(chip => {
+        const cat = chip.dataset.category;
+        const opt = chip.dataset.option;
+        if (selections[cat] && selections[cat].includes(opt)) {
+          chip.classList.add('selected');
+        }
+      });
+
+      // Apply matching color palette
+      selectPalette(preset.palette);
+
+      // Highlight active preset button
+      document.querySelectorAll('#presets-grid button').forEach((btn, i) => {
+        const active = i === idx;
+        btn.style.border = active ? '1px solid #d4af37' : '1px solid rgba(212,175,55,0.14)';
+        btn.style.background = active ? 'rgba(212,175,55,0.1)' : 'rgba(255,255,255,0.03)';
+        btn.style.boxShadow = active ? '0 0 14px rgba(212,175,55,0.2)' : 'none';
+        btn.querySelector('span:last-child').style.color = active ? '#f4e4bc' : 'rgba(255,255,255,0.65)';
+      });
+
+      updateUI();
+      toast(`✦ ${preset.name} loaded!`);
+    }
+
+    // ═══════════════════════════════════════════════
+    // AI VIBE BUILDER
+    // ═══════════════════════════════════════════════
+    async function buildFromVibe() {
+      const vibeText = document.getElementById('vibe-input').value.trim();
+      if (!vibeText) { toast('Type a vibe first!'); return; }
+      const btn = document.getElementById('vibe-generate-btn');
+      const spinner = document.getElementById('vibe-spinner');
+      btn.disabled = true; spinner.classList.remove('hidden');
+
+      const categoryList = Object.entries(categories).map(([cat, opts]) =>
+        `"${cat}": [${opts.slice(0,20).map(o=>`"${o}"`).join(', ')}... +more]`
+      ).join('\n');
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1500,
+            messages: [{
+              role: 'user',
+              content: `You are a luxury AI art director. Based on the user's creative vibe description, select the best matching options from each category to build a complete editorial prompt. Then write a polished prompt paragraph.
+
+User vibe: "${vibeText}"
+
+Available categories and sample options:
+${categoryList}
+
+Return ONLY valid JSON, no markdown:
+{
+  "selections": {
+    "Product Type": ["option1"],
+    "Scale Concept": ["option1"],
+    "Material": ["option1","option2"],
+    "Model Styling": ["option1","option2"],
+    "Pose Interaction": ["option1"],
+    "Race / Ethnicity": ["option1"],
+    "Skin Tone": ["option1"],
+    "Style / Realism": ["option1"],
+    "Environment": ["option1"],
+    "Atmosphere Effects": ["option1","option2"],
+    "Camera Angle": ["option1"],
+    "Lighting Style": ["option1"],
+    "Color Palette": ["option1"]
+  },
+  "prompt": "A single polished 3-4 sentence editorial prompt paragraph based on the vibe."
+}`
+            }]
+          })
+        });
+
+        const data = await res.json();
+        let raw = data.content?.[0]?.text || '{}';
+        raw = raw.replace(/\`\`\`json|\`\`\`/g,'').trim();
+        const parsed = JSON.parse(raw);
+
+        // Clear all selections
+        Object.keys(selections).forEach(cat => selections[cat] = []);
+        document.querySelectorAll('.option-chip.selected').forEach(c => c.classList.remove('selected'));
+
+        // Apply AI selections — only use options that actually exist
+        if (parsed.selections) {
+          Object.entries(parsed.selections).forEach(([cat, opts]) => {
+            if (!selections[cat]) return;
+            opts.forEach(opt => {
+              if (categories[cat] && categories[cat].includes(opt)) {
+                selections[cat].push(opt);
+              }
+            });
+          });
+        }
+
+        // Highlight chips
+        document.querySelectorAll('.option-chip').forEach(chip => {
+          const cat = chip.dataset.category, opt = chip.dataset.option;
+          if (selections[cat] && selections[cat].includes(opt)) chip.classList.add('selected');
+        });
+
+        updateUI();
+
+        // Show the prompt if provided
+        if (parsed.prompt) {
+          showOutput(parsed.prompt);
+        }
+
+        toast('✦ Vibe loaded! Tweak and generate.');
+      } catch(err) {
+        toast('⚠ Vibe build failed — try again');
+      } finally {
+        btn.disabled = false; spinner.classList.add('hidden');
+      }
+    }
+
+    // ═══════════════════════════════════════════════
+    // SAVE CUSTOM BUILD
+    // ═══════════════════════════════════════════════
+    const STORAGE_KEY = 'glam_saved_builds';
+
+    function getSavedBuilds() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch(e) { return []; }
+    }
+
+    function saveCurrentBuild() {
+      const total = Object.values(selections).reduce((s,a)=>s+a.length,0);
+      if (total === 0) { toast('Select some options first!'); return; }
+      const name = prompt('Name this build:');
+      if (!name || !name.trim()) return;
+      const builds = getSavedBuilds();
+      builds.unshift({
+        name: name.trim(),
+        saved: new Date().toLocaleDateString(),
+        selections: JSON.parse(JSON.stringify(selections)),
+        paletteIdx: palettes.indexOf(selectedPalette)
+      });
+      if (builds.length > 10) builds.pop();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(builds));
+      renderSavedBuilds();
+      toast('✦ Build saved!');
+    }
+
+    function loadBuild(idx) {
+      const builds = getSavedBuilds();
+      const build = builds[idx];
+      if (!build) return;
+      Object.keys(selections).forEach(cat => selections[cat] = []);
+      document.querySelectorAll('.option-chip.selected').forEach(c => c.classList.remove('selected'));
+      Object.entries(build.selections).forEach(([cat, opts]) => {
+        if (selections[cat] !== undefined) selections[cat] = [...opts];
+      });
+      document.querySelectorAll('.option-chip').forEach(chip => {
+        const cat = chip.dataset.category, opt = chip.dataset.option;
+        if (selections[cat] && selections[cat].includes(opt)) chip.classList.add('selected');
+      });
+      if (build.paletteIdx >= 0) selectPalette(build.paletteIdx);
+      updateUI();
+      toast('✦ Build loaded!');
+    }
+
+    function deleteBuild(idx) {
+      const builds = getSavedBuilds();
+      builds.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(builds));
+      renderSavedBuilds();
+      toast('Build deleted');
+    }
+
+    function renderSavedBuilds() {
+      const container = document.getElementById('saved-builds-list');
+      const builds = getSavedBuilds();
+      if (!builds.length) {
+        container.innerHTML = '<p class="text-white/30 text-xs italic" style="font-family:\'Inter\',sans-serif;">No saved builds yet — build something great and save it!</p>';
+        return;
+      }
+      container.innerHTML = builds.map((b, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.12);border-radius:10px;padding:8px 12px;gap:8px;">
+          <div>
+            <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:rgba(255,255,255,0.85);">${b.name}</p>
+            <p style="font-family:'Inter',sans-serif;font-size:0.62rem;color:rgba(212,175,55,0.45);">${b.saved}</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button onclick="loadBuild(${i})" class="action-btn" style="font-size:0.65rem;padding:4px 10px;">Load</button>
+            <button onclick="deleteBuild(${i})" class="action-btn" style="font-size:0.65rem;padding:4px 10px;color:rgba(255,100,100,0.6);border-color:rgba(255,100,100,0.2);">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    // ═══════════════════════════════════════════════
+    // COLOR PALETTES
+    // ═══════════════════════════════════════════════
+    const palettes = [
+      { name: 'Gold Luxe',      colors: ['Molten Gold', 'Champagne Ivory', 'Warm Amber'],        swatches: ['#D4AF37','#F4E4BC','#C68B2E'] },
+      { name: 'Rose Gold',      colors: ['Rose Gold', 'Blush Pink', 'Copper Sheen'],              swatches: ['#B76E79','#F2C4CE','#B87333'] },
+      { name: 'Chrome Silver',  colors: ['Chrome Silver', 'Arctic White', 'Steel Blue'],          swatches: ['#C0C0C0','#F0F4F8','#4A6FA5'] },
+      { name: 'Midnight Black', colors: ['Matte Black', 'Deep Charcoal', 'Gold Accent'],          swatches: ['#0a0a0a','#1a1a1a','#D4AF37'] },
+      { name: 'Royal Purple',   colors: ['Deep Violet', 'Amethyst', 'Gold'],                      swatches: ['#4B0082','#9B59B6','#D4AF37'] },
+      { name: 'Emerald Glam',   colors: ['Emerald Green', 'Forest Deep', 'Gold Leaf'],            swatches: ['#2ECC71','#1A5E36','#D4AF37'] },
+      { name: 'Ocean Blue',     colors: ['Sapphire Blue', 'Ocean Teal', 'Pearl White'],           swatches: ['#1A56DB','#0E9F9F','#F0F0F0'] },
+      { name: 'Fire & Ice',     colors: ['Crimson Red', 'Ice White', 'Neon Orange'],              swatches: ['#C0392B','#F8F9FA','#E67E22'] },
+      { name: 'Mocha Luxe',     colors: ['Espresso Brown', 'Caramel Gold', 'Cream'],              swatches: ['#3E1F00','#C68B2E','#F5E6C8'] },
+      { name: 'Neon Cyber',     colors: ['Electric Purple', 'Neon Pink', 'Black Void'],           swatches: ['#7C3AED','#EC4899','#0a0a0a'] },
+      { name: 'Holographic',    colors: ['Iridescent Silver', 'Prismatic Blue', 'Rainbow Shift'], swatches: ['#C0C0C0','#4F46E5','#EC4899'] },
+      { name: 'Desert Sand',    colors: ['Warm Sand', 'Terracotta', 'Burnt Sienna'],              swatches: ['#C2A05A','#C1440E','#8B4513'] },
+      { name: 'Blush & Cream',  colors: ['Soft Blush', 'Ivory Cream', 'Dusty Rose'],             swatches: ['#FFB6C1','#FFFDD0','#C9A0A0'] },
+      { name: 'Arctic Frost',   colors: ['Glacier White', 'Ice Blue', 'Silver Mist'],             swatches: ['#E8F4F8','#87CEEB','#B0C4DE'] },
+      { name: 'Bold Monochrome',colors: ['Pure Black', 'Pure White', 'Graphite'],                 swatches: ['#000000','#FFFFFF','#555555'] },
+      { name: 'Copper & Noir',  colors: ['Copper Metallic', 'Noir Black', 'Rust Orange'],         swatches: ['#B87333','#111111','#C84B11'] },
+    ];
+
+    let selectedPalette = palettes[0]; // default Gold Luxe
+
+    function initPalettes() {
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = '';
+      palettes.forEach((palette, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.paletteIdx = idx;
+        btn.className = 'palette-swatch-btn';
+        btn.style.cssText = `
+          display:flex; align-items:center; gap:8px;
+          background:rgba(255,255,255,0.03);
+          border:1px solid ${idx===0 ? '#d4af37' : 'rgba(212,175,55,0.12)'};
+          border-radius:10px; padding:8px 10px; cursor:pointer;
+          transition:all 0.25s ease; width:100%; text-align:left;
+          ${idx===0 ? 'box-shadow:0 0 12px rgba(212,175,55,0.2);' : ''}
+        `;
+        btn.innerHTML = `
+          <div style="display:flex;gap:3px;flex-shrink:0;">
+            ${palette.swatches.map(c=>`<div style="width:14px;height:26px;border-radius:4px;background:${c};"></div>`).join('')}
+          </div>
+          <span style="font-family:'Inter',sans-serif;font-size:0.68rem;color:${idx===0?'#f4e4bc':'rgba(255,255,255,0.6)'};line-height:1.2;">${palette.name}</span>
+        `;
+        btn.addEventListener('click', () => selectPalette(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectPalette(idx) {
+      selectedPalette = palettes[idx];
+      document.querySelectorAll('.palette-swatch-btn').forEach((btn, i) => {
+        const active = i === idx;
+        btn.style.border = active ? '1px solid #d4af37' : '1px solid rgba(212,175,55,0.12)';
+        btn.style.boxShadow = active ? '0 0 12px rgba(212,175,55,0.2)' : 'none';
+        btn.style.background = active ? 'rgba(212,175,55,0.07)' : 'rgba(255,255,255,0.03)';
+        btn.querySelector('span').style.color = active ? '#f4e4bc' : 'rgba(255,255,255,0.6)';
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
